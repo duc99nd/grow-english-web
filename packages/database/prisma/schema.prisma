@@ -1,0 +1,2241 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../../../node_modules/.prisma/client"
+}
+
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// User & Admin Management
+// ============================================
+
+model User {
+  id       String        @id @default(cuid())
+  email    String        @unique
+  name     String?
+  password String? // Hashed password
+  image    String?
+  locale   Locale        @default(VI)
+  level    EnglishLevel? // User's English level
+  bio      String?       @db.Text
+
+  // Account status
+  status       UserStatus @default(ACTIVE)
+  deletedAt    DateTime? // When user deleted/deactivated
+  statusReason String? // Reason for ban/deactivation (for admin review)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Gamification & Streak
+  totalXP                Int       @default(0)
+  userLevel              Int       @default(1) // Renamed from level to avoid conflict
+  seeds                  Int       @default(0) // Virtual currency (🌱)
+  currentStreak          Int       @default(0)
+  longestStreak          Int       @default(0)
+  lastActivityAt         DateTime?
+  streakFreezes          Int       @default(1)
+  lastStreakFreezeUsed   DateTime?
+  lastStreakFreezeRefill DateTime  @default(now())
+
+  // Onboarding
+  hasCompletedOnboarding Boolean @default(false)
+
+  // Notification preferences - by type
+  notifyStreakReminder Boolean @default(true)
+  notifyQuestReminder  Boolean @default(true)
+  notifyAdminBroadcast Boolean @default(true)
+
+  // Notification preferences - by channel
+  notifyByPush  Boolean @default(true)
+  notifyByEmail Boolean @default(false)
+  notifyInApp   Boolean @default(true)
+
+  // Relations
+  progress          Progress[]
+  examResults       ExamResult[]
+  wordProgress      UserWordProgress[]
+  notifications     Notification[]
+  wordlists         UserWordlist[]
+  learningPaths     UserLearningPath[]
+  grammarProfile    UserGrammarProfile?
+  badges            UserBadge[]
+  activities        UserActivity[]
+  pushSubscriptions PushSubscription[]
+  dailyChallenges   DailyChallengeCompletion[]
+
+  // Blog relations
+  blogPosts    BlogPost[]
+  blogComments BlogComment[]
+
+  // Community relations
+  communityPosts    CommunityPost[]
+  communityComments CommunityComment[]
+  postReactions     PostReaction[]
+  postBookmarks     PostBookmark[]
+  postReports       PostReport[]
+  userReputation    UserReputation?
+
+  // Course relations
+  courseEnrollments CourseEnrollment[]
+  courseReviews     CourseReview[]
+  taughtCourses     Course[]           @relation("CourseInstructor")
+  lessonComments    LessonComment[]
+  lessonNotes       LessonNote[]
+  certificates      CourseCertificate[]
+  announcements     CourseAnnouncement[]
+  commentReactions  CommentReaction[]
+
+  // Security relations
+  refreshTokens RefreshToken[]
+
+  @@map("users")
+}
+
+model Admin {
+  id       String  @id @default(cuid())
+  email    String  @unique
+  password String // Hashed password
+  name     String
+  image    String?
+
+  roleId String?
+  role   AdminRole? @relation(fields: [roleId], references: [id])
+
+  permissions Json? // Custom permissions array (override/addon)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt // Fixed: was missing @updatedAt in some diffs, ensuring it matches existing if needed
+
+  // Relations
+  changelogs Changelog[]
+
+  @@map("admins")
+}
+
+model AdminRole {
+  id          String  @id @default(cuid())
+  name        String  @unique
+  description String?
+  permissions Json // Array of permission strings
+
+  admins Admin[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("admin_roles")
+}
+
+// Refresh Token for JWT rotation
+model RefreshToken {
+  id        String   @id @default(cuid())
+  userId    String
+  token     String   @unique
+  userAgent String?
+  ipAddress String?
+  expiresAt DateTime
+  isRevoked Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([token])
+  @@index([expiresAt])
+  @@map("refresh_tokens")
+}
+
+// Activity Tracking for Streak & XP
+model UserActivity {
+  id           String   @id @default(cuid())
+  userId       String
+  activityType String // "grammar_practice", "vocab_flashcard", etc.
+  xpEarned     Int
+  metadata     Json? // Extra data (lessonId, score, etc.)
+  createdAt    DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([userId, activityType])
+  @@map("user_activities")
+}
+
+// Daily Challenge Completion Tracking
+model DailyChallengeCompletion {
+  id      String  @id @default(cuid())
+  userId  String
+  date    String  // YYYY-MM-DD format
+  wordId  String
+  correct Boolean @default(false)
+
+  completedAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, date])
+  @@index([userId])
+  @@index([date])
+  @@map("daily_challenge_completions")
+}
+
+// ============================================
+// Courses & Lessons
+// ============================================
+
+model Course {
+  id   String @id @default(cuid())
+  slug String @unique
+
+  // Content
+  title         String
+  titleVi       String?
+  description   String  @db.Text
+  descriptionVi String? @db.Text
+  thumbnail     String?
+  videoPreview  String?
+
+  // Classification
+  level      EnglishLevel
+  category   CourseCategory @default(GENERAL)
+  skillFocus Skill[] // listening, speaking, etc.
+  tags       String[]
+
+  // Metadata
+  duration    Int // Total minutes
+  lessonCount Int     @default(0)
+  examType    String? // "IELTS", "TOEIC", etc.
+
+  // Instructor
+  instructorId String
+  instructor   User   @relation("CourseInstructor", fields: [instructorId], references: [id])
+
+  // Engagement
+  enrollments Int    @default(0)
+  views       Int    @default(0)
+  rating      Float?
+  reviewCount Int    @default(0)
+
+  // Features
+  hasCertificate Boolean @default(false)
+  isInteractive  Boolean @default(false)
+  hasAssessment  Boolean @default(false)
+
+  // Publishing
+  status      ContentStatus @default(DRAFT)
+  featured    Boolean       @default(false)
+  published   Boolean       @default(false)
+  publishedAt DateTime?
+  order       Int           @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  oldLessons        Lesson[] // Legacy lessons (for backward compatibility)
+  lessons           CourseLesson[]
+  certificates      CourseCertificate[]
+  announcements     CourseAnnouncement[]
+  courseEnrollments CourseEnrollment[]
+  reviews           CourseReview[]
+
+  @@index([slug])
+  @@index([level, category, status])
+  @@map("courses")
+}
+
+model Lesson {
+  id        String   @id @default(cuid())
+  courseId  String
+  title     String
+  slug      String
+  content   Json // Rich content (text, exercises, videos, etc.)
+  order     Int
+  duration  Int? // Minutes
+  published Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  course   Course     @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  progress Progress[]
+
+  @@unique([courseId, slug])
+  @@map("lessons")
+}
+
+// Course Lessons (Enhanced for new course system)
+model CourseLesson {
+  id       String @id @default(cuid())
+  courseId String
+  course   Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  // Section grouping (for collapsible sidebar like Udemy)
+  sectionTitle String? // "Section 1: Introduction"
+  sectionOrder Int     @default(0)
+
+  order       Int
+  title       String
+  titleVi     String?
+  description String? @db.Text
+
+  // Content
+  type     LessonType // video, article, quiz, exercise
+  content  Json // Flexible content structure
+  duration Int // minutes
+
+  // Video metadata for Cloudinary
+  videoPublicId  String? // Cloudinary public_id for signed URLs
+  videoDuration  Int? // Duration in seconds
+  videoThumbnail String? // Thumbnail URL
+
+  // Resources
+  videoUrl    String?
+  transcript  String? @db.Text // Full transcript text
+  attachments String[] // URLs to downloadable files
+
+  // Access
+  isFree    Boolean @default(false)
+  published Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relationships
+  progress    LessonProgress[]
+  comments    LessonComment[]
+  notes       LessonNote[]
+
+  @@index([courseId, order])
+  @@index([courseId, sectionOrder, order])
+  @@map("course_lessons")
+}
+
+// Lesson Q&A Comments
+model LessonComment {
+  id        String   @id @default(cuid())
+  content   String   @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  lessonId  String
+  lesson    CourseLesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  parentId  String?
+  parent    LessonComment?  @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies   LessonComment[] @relation("CommentReplies")
+
+  reactions CommentReaction[]
+
+  @@index([lessonId])
+  @@index([userId])
+  @@index([parentId])
+  @@map("lesson_comments")
+}
+
+model CommentReaction {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  commentId String
+  comment   LessonComment @relation(fields: [commentId], references: [id], onDelete: Cascade)
+
+  type      String   @default("LIKE") // LIKE, HEART, etc.
+
+  @@unique([userId, commentId])
+  @@index([commentId])
+  @@index([userId])
+  @@map("comment_reactions")
+}
+
+// User Personal Notes on Lessons
+model LessonNote {
+  id        String   @id @default(cuid())
+  content   String   @db.Text
+  timestamp Int      // Time in seconds from video start
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  lessonId  String
+  lesson    CourseLesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@index([lessonId])
+  @@index([userId])
+  @@map("lesson_notes")
+}
+
+// Course Certificates
+model CourseCertificate {
+  id        String   @id @default(cuid())
+  code      String   @unique // Unique certificate code
+  pdfUrl    String?
+  issuedAt  DateTime @default(now())
+
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  courseId  String
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, courseId])
+  @@map("course_certificates")
+}
+
+// Instructor Announcements
+model CourseAnnouncement {
+  id        String   @id @default(cuid())
+  title     String
+  content   String   @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  courseId  String
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  instructorId String
+  instructor   User   @relation(fields: [instructorId], references: [id], onDelete: Cascade)
+
+  @@index([courseId])
+  @@map("course_announcements")
+}
+
+// Lesson Progress Tracking (per user per lesson)
+model LessonProgress {
+  id       String @id @default(cuid())
+  userId   String
+  lessonId String
+
+  // Watch progress
+  watchedSeconds Int     @default(0) // Current playback position
+  totalSeconds   Int     @default(0) // Total video duration
+  completed      Boolean @default(false)
+  completedAt    DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  lesson CourseLesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonId])
+  @@index([userId])
+  @@map("lesson_progress")
+}
+
+
+model CourseEnrollment {
+  id       String @id @default(cuid())
+  userId   String
+  user     User   @relation(fields: [userId], references: [id])
+  courseId String
+  course   Course @relation(fields: [courseId], references: [id])
+
+  // Progress
+  progress         Int     @default(0) // 0-100
+  completedLessons Int     @default(0)
+  currentLessonId  String?
+
+  // Timestamps
+  enrolledAt     DateTime  @default(now())
+  lastAccessedAt DateTime  @default(now())
+  completedAt    DateTime?
+
+  @@unique([userId, courseId])
+  @@index([userId])
+  @@map("course_enrollments")
+}
+
+model CourseReview {
+  id       String @id @default(cuid())
+  userId   String
+  user     User   @relation(fields: [userId], references: [id])
+  courseId String
+  course   Course @relation(fields: [courseId], references: [id])
+
+  rating Int // 1-5
+  review String? @db.Text
+
+  // Moderation
+  verified Boolean @default(false) // Verified purchase
+  helpful  Int     @default(0) // Helpful votes
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, courseId])
+  @@index([courseId])
+  @@map("course_reviews")
+}
+
+// ============================================
+// Grammar System
+// ============================================
+
+model GrammarTopic {
+  id                String       @id @default(cuid())
+  title             String
+  titleVi           String?
+  slug              String       @unique
+  description       String?      @db.Text
+  descriptionVi     String?      @db.Text
+  level             EnglishLevel
+  order             Int          @default(0)
+  imageUrl          String?
+  icon              String? // Emoji icon
+  // Goal relevance scores (1-10)
+  ieltsRelevance    Int          @default(5)
+  toeicRelevance    Int          @default(5)
+  businessRelevance Int          @default(5)
+  dailyRelevance    Int          @default(5)
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+
+  lessons GrammarLesson[]
+
+  @@map("grammar_topics")
+}
+
+model GrammarLesson {
+  id            String   @id @default(cuid())
+  topicId       String
+  title         String
+  titleVi       String?
+  slug          String
+  summary       String?  @db.Text
+  summaryVi     String?  @db.Text
+  explanation   String   @db.Text
+  explanationVi String?  @db.Text
+  examples      Json // Array of example sentences with VN translation
+  exercises     Json // Quiz questions
+  tips          String?  @db.Text // Memory tips
+  tipsVi        String?  @db.Text
+  order         Int      @default(0)
+  duration      Int? // Minutes
+  published     Boolean  @default(false)
+  free          Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  topic         GrammarTopic          @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  practiceItems GrammarPracticeItem[]
+  userSrs       UserGrammarSrs[]
+  ruleMetas     GrammarRuleMeta[]
+
+  @@unique([topicId, slug])
+  @@map("grammar_lessons")
+}
+
+// Practice Items for Grammar
+model GrammarPracticeItem {
+  id            String              @id @default(cuid())
+  lessonId      String
+  type          GrammarPracticeType
+  prompt        String              @db.Text
+  promptVi      String?             @db.Text
+  choices       Json? // For multiple choice: ["A", "B", "C", "D"]
+  answer        Json // Correct answer(s)
+  explanationVi String              @db.Text
+  level         EnglishLevel        @default(INTERMEDIATE)
+  order         Int                 @default(0)
+  published     Boolean             @default(false)
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+
+  lesson GrammarLesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@map("grammar_practice_items")
+}
+
+enum GrammarPracticeType {
+  MULTIPLE_CHOICE
+  FILL_BLANK
+  ERROR_CORRECTION
+  WORD_REORDER
+}
+
+// User Grammar Profile
+model UserGrammarProfile {
+  id              String        @id @default(cuid())
+  userId          String        @unique
+  // Placement Test Results
+  placementLevel  EnglishLevel?
+  placementScore  Int? // 0-100
+  placementDate   DateTime?
+  // Goal Settings
+  learningGoal    LearningGoal?
+  targetScore     String? // "6.5", "700", etc.
+  // Strengths & Weaknesses
+  strengths       Json? // ["articles", "simple_tenses"]
+  weaknesses      Json? // ["prepositions", "perfect_tenses"]
+  // Preferences
+  languageVariant String        @default("en-US")
+  dailyGoalMins   Int           @default(10)
+  // Streak
+  currentStreak   Int           @default(0)
+  longestStreak   Int           @default(0)
+  lastActivityAt  DateTime?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_grammar_profiles")
+}
+
+enum LearningGoal {
+  IELTS
+  TOEIC
+  BUSINESS
+  DAILY
+  ACADEMIC
+}
+
+// SRS for Grammar Lessons (Leitner 5-box)
+model UserGrammarSrs {
+  id             String    @id @default(cuid())
+  userId         String
+  lessonId       String
+  box            Int       @default(1) // 1-5
+  dueAt          DateTime  @default(now())
+  lastReviewedAt DateTime?
+  correctStreak  Int       @default(0)
+  totalReviews   Int       @default(0)
+  totalCorrect   Int       @default(0)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  lesson GrammarLesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonId])
+  @@map("user_grammar_srs")
+}
+
+// Grammar Rule Meta (for LanguageTool enrichment)
+model GrammarRuleMeta {
+  id       String @id @default(cuid())
+  ruleId   String @unique // LanguageTool rule ID (e.g., "SUBJECT_VERB_AGREEMENT")
+  category String // "grammar", "spelling", "punctuation", "style"
+
+  shortTitleVi   String // "Hòa hợp chủ ngữ – động từ"
+  explanationVi  String  @db.Text
+  exampleWrong   String? @db.Text // "I has a book"
+  exampleCorrect String? @db.Text // "I have a book"
+  tips           String? @db.Text // Memory tip
+
+  lessonId String?
+  lesson   GrammarLesson? @relation(fields: [lessonId], references: [id], onDelete: SetNull)
+
+  severity  String   @default("medium") // "low", "medium", "high"
+  isEnabled Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([category])
+  @@map("grammar_rule_metas")
+}
+
+// User Mistake Tracking
+model UserGrammarMistake {
+  id         String   @id @default(cuid())
+  userId     String
+  topicId    String?
+  lessonId   String?
+  category   String // "grammar", "spelling", "punctuation", "style"
+  ruleId     String? // LanguageTool rule ID
+  count      Int      @default(1)
+  lastSeenAt DateTime @default(now())
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([userId, ruleId])
+  @@index([userId, category])
+  @@map("user_grammar_mistakes")
+}
+
+// User Badges
+model UserBadge {
+  id        String   @id @default(cuid())
+  userId    String
+  badgeType String // "streak_7", "streak_30", "first_check", etc.
+  earnedAt  DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, badgeType])
+  @@map("user_badges")
+}
+
+// Placement Test Questions
+model PlacementQuestion {
+  id            String       @id @default(cuid())
+  question      String       @db.Text
+  questionVi    String?      @db.Text
+  type          QuestionType
+  options       Json?
+  correctAnswer String       @db.Text
+  explanation   String?      @db.Text
+  explanationVi String?      @db.Text
+  level         EnglishLevel
+  category      String // "articles", "tenses", "prepositions", etc.
+  order         Int          @default(0)
+  published     Boolean      @default(false)
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  @@map("placement_questions")
+}
+
+// Placement Test Attempts
+model PlacementTestAttempt {
+  id          String       @id @default(cuid())
+  userId      String? // Optional for guest users
+  score       Int // 0-100
+  level       EnglishLevel
+  answers     Json // [{questionId, answer, correct, timeSpent}]
+  strengths   Json
+  weaknesses  Json
+  completedAt DateTime     @default(now())
+
+  @@map("placement_test_attempts")
+}
+
+// ============================================
+// Vocabulary System (v3.0 - Enhanced)
+// ============================================
+
+// Categories for organizing vocabulary sets
+model VocabularyCategory {
+  id          String  @id @default(cuid())
+  slug        String  @unique
+  name        String
+  nameVi      String?
+  description String? @db.Text
+  icon        String? // Emoji or icon name
+  color       String? // Hex color for UI
+  order       Int     @default(0)
+  isActive    Boolean @default(true)
+
+  // Hierarchical categories
+  parentId String?
+  parent   VocabularyCategory?  @relation("CategoryTree", fields: [parentId], references: [id])
+  children VocabularyCategory[] @relation("CategoryTree")
+
+  sets VocabularySet[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([parentId])
+  @@index([order])
+  @@map("vocabulary_categories")
+}
+
+// Content Sources (Articles, Videos, Podcasts)
+model ContentSource {
+  id    String            @id @default(cuid())
+  title String
+  type  ContentSourceType
+  url   String?
+
+  // For articles
+  textContent String? @db.Text
+
+  // For videos (YouTube)
+  videoId  String? // YouTube video ID
+  duration Int? // Duration in seconds
+
+  // Metadata
+  difficulty EnglishLevel?
+  tags       String[]
+  thumbnail  String?
+
+  // Analysis results
+  wordCount   Int?
+  uniqueWords Int?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  contexts VocabularyContext[]
+
+  @@index([type])
+  @@map("content_sources")
+}
+
+enum ContentSourceType {
+  ARTICLE
+  VIDEO
+  PODCAST
+  SUBTITLE
+}
+
+model VocabularySet {
+  id            String       @id @default(cuid())
+  title         String
+  titleVi       String?
+  slug          String       @unique
+  description   String?      @db.Text
+  descriptionVi String?      @db.Text
+  level         EnglishLevel
+
+  // Category relation (replaces string category)
+  categoryId String?
+  category   VocabularyCategory? @relation(fields: [categoryId], references: [id])
+
+  // Media
+  imageUrl     String?
+  thumbnailUrl String?
+
+  // Stats (denormalized for performance)
+  wordCount  Int @default(0)
+  viewCount  Int @default(0)
+  learnCount Int @default(0)
+
+  // Features
+  isPremium  Boolean @default(false)
+  isFeatured Boolean @default(false)
+
+  // Publishing
+  published   Boolean       @default(false)
+  status      ContentStatus @default(DRAFT)
+  publishedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  items         VocabularySetItem[]
+  learningPaths UserLearningPath[]
+
+  @@index([level])
+  @@index([categoryId])
+  @@index([published, isFeatured])
+  @@index([published, level])
+  @@map("vocabulary_sets")
+}
+
+// Normalized Dictionary Entry (Word Core)
+model VocabularyEntry {
+  id             String       @id @default(cuid())
+  word           String
+  normalizedWord String // lowercase, trimmed for search
+  pronunciation  String? // IPA notation
+  partOfSpeech   String // noun, verb, adj
+  level          EnglishLevel
+
+  // Register: formal, casual, slang, technical
+  register String?
+
+  // Audio files (Cloudinary/S3)
+  audioUs     String? // US pronunciation URL (Female - default)
+  audioUk     String? // UK pronunciation URL (Female - default)
+  audioUsMale String? // US pronunciation URL (Male)
+  audioUkMale String? // UK pronunciation URL (Male)
+
+  // Linguistic data
+  wordFamily    Json? // ["succeed", "success", "successful"]
+  wordFormation String? // "suc- (under) + ceed (go)"
+  frequency     Int? // Word frequency ranking
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  items         VocabularySetItem[]
+  contexts      VocabularyContext[]
+  progress      UserWordProgress[]
+  wordlistItems UserWordlistItem[]
+
+  @@unique([normalizedWord, partOfSpeech])
+  @@index([normalizedWord])
+  @@index([level])
+  @@index([register])
+  @@map("vocabulary_entries")
+}
+
+// Context-Specific Item in a Set (legacy compatibility)
+model VocabularySetItem {
+  id               String  @id @default(cuid())
+  setId            String
+  entryId          String
+  definition       String  @db.Text
+  example          String  @db.Text
+  translation      String  @db.Text
+  imageUrl         String?
+  imageAttribution Json? // {author, authorUrl, photoUrl}
+  collocations     Json?
+  commonMistakes   Json?
+  order            Int     @default(0)
+
+  set   VocabularySet   @relation(fields: [setId], references: [id], onDelete: Cascade)
+  entry VocabularyEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+
+  @@unique([setId, entryId])
+  @@index([setId, order])
+  @@map("vocabulary_set_items")
+}
+
+// Rich Context for Learning (Video clips, Sentences, etc.)
+model VocabularyContext {
+  id      String @id @default(cuid())
+  entryId String
+
+  // Context type
+  type ContextType @default(SENTENCE)
+
+  // Text content (English)
+  sentence   String  @db.Text // "She [accomplished] her goal."
+  definition String? @db.Text // Context-specific meaning (English)
+
+  // Audio
+  sentenceAudio String? // TTS or human recording URL
+
+  // Video context (YouTube clips)
+  sourceId   String?
+  source     ContentSource? @relation(fields: [sourceId], references: [id])
+  videoStart Int? // Start time in seconds
+  videoEnd   Int? // End time in seconds
+
+  // Image
+  imageUrl String?
+
+  // Learning aids (English)
+  mnemonic    String? @db.Text // Memory hook
+  distractors Json? // ["accumulate", "accompany"] for quizzes
+
+  order Int @default(0)
+
+  entry        VocabularyEntry         @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  translations VocabularyTranslation[]
+
+  createdAt DateTime @default(now())
+
+  @@index([entryId])
+  @@index([sourceId])
+  @@map("vocabulary_contexts")
+}
+
+enum ContextType {
+  SENTENCE // Basic sentence example
+  VIDEO_CLIP // YouTube clip with timestamp
+  IDIOM // Idiomatic expression
+  DIALOGUE // Conversation snippet
+}
+
+// Multi-language Translation Support (like Duolingo)
+model VocabularyTranslation {
+  id String @id @default(cuid())
+
+  // What is being translated
+  contextId String
+  context   VocabularyContext @relation(fields: [contextId], references: [id], onDelete: Cascade)
+
+  // Which language
+  locale Locale // VI, KO, JA, ES, ZH, etc.
+
+  // Translated content
+  sentence   String  @db.Text // Translated sentence
+  definition String? @db.Text // Translated definition
+  mnemonic   String? @db.Text // Translated memory hook
+
+  // Quality control
+  isVerified Boolean @default(false)
+  verifiedBy String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([contextId, locale])
+  @@index([locale])
+  @@map("vocabulary_translations")
+}
+
+// ============================================
+// Flashcard / Spaced Repetition System (Leitner)
+// ============================================
+
+model UserWordProgress {
+  id             String    @id @default(cuid())
+  userId         String
+  entryId        String
+  box            Int       @default(1) // 1-5
+  nextReviewAt   DateTime
+  lastReviewedAt DateTime?
+  correctCount   Int       @default(0)
+  wrongCount     Int       @default(0)
+
+  user  User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  entry VocabularyEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, entryId])
+  @@map("user_word_progress")
+}
+
+model UserWordlist {
+  id         String   @id @default(cuid())
+  userId     String
+  name       String
+  isPublic   Boolean  @default(false)
+  shareCode  String?  @unique
+  cloneCount Int      @default(0)
+  createdAt  DateTime @default(now())
+
+  user  User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items UserWordlistItem[]
+
+  @@map("user_wordlists")
+}
+
+model UserLearningPath {
+  id               String    @id @default(cuid())
+  userId           String
+  setId            String
+  currentItemIndex Int       @default(0)
+  completedItems   Int       @default(0)
+  totalItems       Int
+  lastStudiedAt    DateTime  @default(now())
+  startedAt        DateTime  @default(now())
+  completedAt      DateTime?
+
+  user User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  set  VocabularySet @relation(fields: [setId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, setId])
+  @@map("user_learning_paths")
+}
+
+model UserWordlistItem {
+  id         String   @id @default(cuid())
+  wordlistId String
+  entryId    String
+  addedAt    DateTime @default(now())
+
+  wordlist UserWordlist    @relation(fields: [wordlistId], references: [id], onDelete: Cascade)
+  entry    VocabularyEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+
+  @@unique([wordlistId, entryId])
+  @@map("user_wordlist_items")
+}
+
+enum ContentStatus {
+  DRAFT
+  REVIEWED
+  PUBLISHED
+}
+
+// ============================================
+// Exams System
+// ============================================
+
+model Exam {
+  id           String        @id @default(cuid())
+  title        String
+  slug         String        @unique
+  description  String?       @db.Text
+  type         ExamType
+  level        EnglishLevel?
+  duration     Int // Total minutes
+  totalScore   Int           @default(100)
+  passingScore Int           @default(60)
+  instructions String?       @db.Text
+  thumbnail    String?
+  published    Boolean       @default(false)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  sections  ExamSection[]
+  questions ExamQuestion[]
+  results   ExamResult[]
+
+  @@map("exams")
+}
+
+model ExamSection {
+  id           String  @id @default(cuid())
+  examId       String
+  name         String // "Listening Part 1", "Reading Passage 1"
+  skill        Skill // LISTENING, READING, WRITING, SPEAKING
+  description  String? @db.Text
+  duration     Int? // Minutes for this section
+  audioUrl     String? // For listening sections
+  audioScript  String? @db.Text // Listening transcript
+  passage      String? @db.Text // Reading passage text
+  instructions String? @db.Text
+  order        Int     @default(0)
+
+  exam      Exam           @relation(fields: [examId], references: [id], onDelete: Cascade)
+  questions ExamQuestion[]
+
+  @@index([examId])
+  @@map("exam_sections")
+}
+
+model ExamQuestion {
+  id            String       @id @default(cuid())
+  examId        String
+  sectionId     String? // Optional link to section
+  question      String       @db.Text
+  questionType  QuestionType
+  options       Json? // For multiple choice: ["A", "B", "C", "D"]
+  correctAnswer String       @db.Text
+  explanation   String?      @db.Text
+  audioUrl      String? // For individual listening questions
+  imageUrl      String? // For image-based questions
+  points        Int          @default(1)
+  order         Int          @default(0)
+
+  exam    Exam         @relation(fields: [examId], references: [id], onDelete: Cascade)
+  section ExamSection? @relation(fields: [sectionId], references: [id], onDelete: SetNull)
+
+  @@index([examId])
+  @@index([sectionId])
+  @@map("exam_questions")
+}
+
+model ExamResult {
+  id            String   @id @default(cuid())
+  userId        String
+  examId        String
+  score         Int
+  totalScore    Int
+  answers       Json // User's answers with question IDs
+  sectionScores Json? // Score breakdown by section
+  passed        Boolean
+  timeSpent     Int? // Seconds
+  completedAt   DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exam Exam @relation(fields: [examId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([examId])
+  @@map("exam_results")
+}
+
+// ============================================
+// Skills (Listening, Speaking, Reading, Writing)
+// ============================================
+
+model SkillLesson {
+  id          String       @id @default(cuid())
+  title       String
+  slug        String       @unique
+  skill       Skill
+  level       EnglishLevel
+  description String?      @db.Text
+  content     Json // Exercises, audio URLs, video URLs, etc.
+  duration    Int? // Minutes
+  published   Boolean      @default(false)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@map("skill_lessons")
+}
+
+// ============================================
+// Blog System
+// ============================================
+
+model BlogPost {
+  id         String  @id @default(cuid())
+  slug       String  @unique
+  title      String
+  titleVi    String? // Vietnamese translation
+  excerpt    String  @db.Text
+  content    String  @db.Text // Rich text (HTML/Markdown)
+  coverImage String?
+
+  // SEO
+  metaTitle       String?
+  metaDescription String?
+  keywords        String[]
+
+  // Author
+  authorId String
+  author   User   @relation(fields: [authorId], references: [id])
+
+  // Categorization
+  categoryId String
+  category   BlogCategory @relation(fields: [categoryId], references: [id])
+  tags       BlogTag[]
+
+  // Engagement
+  views Int @default(0)
+  likes Int @default(0)
+
+  // Publishing
+  status      PostStatus @default(DRAFT)
+  featured    Boolean    @default(false)
+  publishedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  comments BlogComment[]
+
+  @@index([slug])
+  @@index([publishedAt])
+  @@index([categoryId])
+  @@map("blog_posts")
+}
+
+model BlogCategory {
+  id          String     @id @default(cuid())
+  name        String     @unique
+  nameVi      String?
+  slug        String     @unique
+  description String?    @db.Text
+  icon        String? // Lucide icon name
+  color       String? // Hex color
+  posts       BlogPost[]
+
+  @@map("blog_categories")
+}
+
+model BlogTag {
+  id    String     @id @default(cuid())
+  name  String     @unique
+  slug  String     @unique
+  posts BlogPost[]
+
+  @@map("blog_tags")
+}
+
+model BlogComment {
+  id     String   @id @default(cuid())
+  postId String
+  post   BlogPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+
+  content String @db.Text
+  likes   Int    @default(0)
+
+  // Nested comments
+  parentId String?
+  parent   BlogComment?  @relation("CommentReplies", fields: [parentId], references: [id])
+  replies  BlogComment[] @relation("CommentReplies")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([postId])
+  @@index([userId])
+  @@map("blog_comments")
+}
+
+model Newsletter {
+  id             String    @id @default(cuid())
+  email          String    @unique
+  verified       Boolean   @default(false)
+  frequency      String    @default("weekly") // daily, weekly
+  subscribedAt   DateTime  @default(now())
+  unsubscribedAt DateTime?
+
+  @@map("newsletters")
+}
+
+// ============================================
+// Community System
+// ============================================
+
+model CommunityPost {
+  id String @id @default(cuid())
+
+  // Author
+  authorId String
+  author   User   @relation(fields: [authorId], references: [id])
+
+  // Content
+  title     String
+  content   String   @db.Text // Rich text (HTML)
+  mediaUrls String[] // Images, videos
+
+  // Classification
+  categoryId String
+  category   CommunityCategory @relation(fields: [categoryId], references: [id])
+  tags       String[]
+
+  // Type
+  type PostType @default(DISCUSSION) // discussion, question, poll
+
+  // Question-specific
+  isSolved         Boolean @default(false)
+  acceptedAnswerId String?
+
+  // Poll-specific
+  pollOptions Json? // For poll posts
+
+  // Engagement
+  views        Int @default(0)
+  likes        Int @default(0)
+  commentCount Int @default(0)
+
+  // Moderation
+  isPinned Boolean @default(false)
+  isLocked Boolean @default(false)
+  isHidden Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  comments  CommunityComment[]
+  reactions PostReaction[]
+  bookmarks PostBookmark[]
+  reports   PostReport[]
+
+  @@index([categoryId])
+  @@index([authorId])
+  @@index([createdAt])
+  @@map("community_posts")
+}
+
+model CommunityCategory {
+  id          String  @id @default(cuid())
+  name        String  @unique
+  nameVi      String?
+  slug        String  @unique
+  description String? @db.Text
+  color       String?
+  icon        String?
+
+  order     Int @default(0)
+  postCount Int @default(0)
+
+  // Subcategories
+  parentId String?
+  parent   CommunityCategory?  @relation("Subcategories", fields: [parentId], references: [id])
+  children CommunityCategory[] @relation("Subcategories")
+
+  posts CommunityPost[]
+
+  @@map("community_categories")
+}
+
+model CommunityComment {
+  id     String        @id @default(cuid())
+  postId String
+  post   CommunityPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  authorId String
+  author   User   @relation(fields: [authorId], references: [id])
+
+  content String @db.Text
+  likes   Int    @default(0)
+
+  // Nested comments
+  parentId String?
+  parent   CommunityComment?  @relation("CommentReplies", fields: [parentId], references: [id])
+  replies  CommunityComment[] @relation("CommentReplies")
+
+  // For Q&A
+  isAccepted Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([postId])
+  @@index([authorId])
+  @@map("community_comments")
+}
+
+model PostReaction {
+  id     String        @id @default(cuid())
+  postId String
+  post   CommunityPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  userId String
+  user   User          @relation(fields: [userId], references: [id])
+  type   ReactionType // like, love, helpful, insightful
+
+  createdAt DateTime @default(now())
+
+  @@unique([postId, userId, type])
+  @@index([postId])
+  @@map("post_reactions")
+}
+
+model PostBookmark {
+  id     String        @id @default(cuid())
+  postId String
+  post   CommunityPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  userId String
+  user   User          @relation(fields: [userId], references: [id])
+
+  createdAt DateTime @default(now())
+
+  @@unique([postId, userId])
+  @@index([userId])
+  @@map("post_bookmarks")
+}
+
+model PostReport {
+  id         String        @id @default(cuid())
+  postId     String
+  post       CommunityPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  reporterId String
+  reporter   User          @relation(fields: [reporterId], references: [id])
+
+  reason      ReportReason
+  description String?      @db.Text
+  status      ReportStatus @default(PENDING)
+
+  createdAt DateTime @default(now())
+
+  @@index([status])
+  @@map("post_reports")
+}
+
+model UserReputation {
+  userId String @id
+  user   User   @relation(fields: [userId], references: [id])
+
+  points Int      @default(0)
+  level  Int      @default(1)
+  badges String[] // Badge IDs
+
+  // Contribution stats
+  postsCount    Int @default(0)
+  commentsCount Int @default(0)
+  helpfulCount  Int @default(0)
+  acceptedCount Int @default(0)
+
+  updatedAt DateTime @updatedAt
+
+  @@map("user_reputations")
+}
+
+// ============================================
+// Homepage / Landing Page Content
+// ============================================
+
+model LandingPageContent {
+  id        String   @id @default(cuid())
+  section   String   @unique // "hero", "features", "testimonials"
+  content   Json // Flexible content structure
+  published Boolean  @default(false)
+  version   Int      @default(1)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("landing_page_contents")
+}
+
+model Testimonial {
+  id        String   @id @default(cuid())
+  userId    String? // Link to real user (optional)
+  name      String
+  role      String
+  avatar    String?
+  quote     String   @db.Text
+  rating    Int      @default(5)
+  verified  Boolean  @default(false)
+  featured  Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@map("testimonials")
+}
+
+// ============================================
+// User Progress Tracking
+// ============================================
+
+model Progress {
+  id          String    @id @default(cuid())
+  userId      String
+  lessonId    String
+  completed   Boolean   @default(false)
+  score       Int?
+  timeSpent   Int? // Seconds
+  completedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonId])
+  @@map("progress")
+}
+
+// ============================================
+// Notifications
+// ============================================
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  title     String
+  message   String   @db.Text
+  type      String // info, success, warning, error
+  read      Boolean  @default(false)
+  link      String?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("notifications")
+}
+
+// ============================================
+// Push Subscriptions (Web Push)
+// ============================================
+
+model PushSubscription {
+  id        String   @id @default(cuid())
+  userId    String
+  endpoint  String   @unique
+  p256dh    String // Public key
+  auth      String // Auth secret
+  userAgent String? // Browser info
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("push_subscriptions")
+}
+
+// ============================================
+// Lesson Exercises
+// ============================================
+
+model LessonExercise {
+  id            String       @id @default(cuid())
+  lessonId      String
+  type          ExerciseType
+  question      String       @db.Text
+  instructions  String?      @db.Text
+  options       Json? // For multiple choice, matching pairs
+  correctAnswer Json // Single answer or array of answers
+  explanation   String?      @db.Text
+  points        Int          @default(10)
+  order         Int          @default(0)
+
+  results UserExerciseResult[]
+
+  @@index([lessonId])
+  @@map("lesson_exercises")
+}
+
+model UserExerciseResult {
+  id          String   @id @default(cuid())
+  userId      String
+  exerciseId  String
+  answer      Json
+  isCorrect   Boolean
+  earnedXP    Int      @default(0)
+  timeSpent   Int? // Seconds
+  completedAt DateTime @default(now())
+
+  exercise LessonExercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([exerciseId])
+  @@map("user_exercise_results")
+}
+
+// ============================================
+// Writing Assessment
+// ============================================
+
+model WritingTask {
+  id           String        @id @default(cuid())
+  type         WritingType
+  examType     ExamType? // IELTS, TOEIC, VSTEP
+  level        EnglishLevel?
+  topic        String        @db.Text
+  prompt       String        @db.Text
+  instructions String        @db.Text
+  wordLimitMin Int           @default(150)
+  wordLimitMax Int           @default(300)
+  rubric       Json? // Scoring criteria
+  sampleAnswer String?       @db.Text
+  tips         Json? // Writing tips
+  published    Boolean       @default(false)
+  createdAt    DateTime      @default(now())
+
+  submissions WritingSubmission[]
+
+  @@map("writing_tasks")
+}
+
+model WritingSubmission {
+  id            String   @id @default(cuid())
+  userId        String
+  taskId        String
+  content       String   @db.Text
+  wordCount     Int
+  aiScore       Float? // Overall AI score
+  aiFeedback    Json? // Detailed feedback (grammar, vocabulary, etc.)
+  humanScore    Float? // Optional manual review score
+  humanFeedback String?  @db.Text
+  version       Int      @default(1) // For multiple attempts
+  submittedAt   DateTime @default(now())
+
+  task WritingTask @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([taskId])
+  @@map("writing_submissions")
+}
+
+// ============================================
+// Speaking Practice
+// ============================================
+
+model SpeakingPrompt {
+  id             String       @id @default(cuid())
+  topic          String
+  question       String       @db.Text
+  category       String? // "IELTS Part 1", "Daily Conversation"
+  level          EnglishLevel
+  sampleAudioUrl String? // Native speaker sample
+  transcript     String?      @db.Text
+  tips           Json?
+  keywords       String[] // Vocabulary to use
+  published      Boolean      @default(false)
+  createdAt      DateTime     @default(now())
+
+  submissions SpeakingSubmission[]
+
+  @@map("speaking_prompts")
+}
+
+model SpeakingSubmission {
+  id          String   @id @default(cuid())
+  userId      String
+  promptId    String
+  audioUrl    String // User's recorded audio
+  duration    Int? // Seconds
+  transcript  String?  @db.Text // Speech-to-text result
+  aiScore     Float?
+  aiFeedback  Json? // Pronunciation, fluency, grammar feedback
+  submittedAt DateTime @default(now())
+
+  prompt SpeakingPrompt @relation(fields: [promptId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([promptId])
+  @@map("speaking_submissions")
+}
+
+// ============================================
+// Adaptive Learning
+// ============================================
+
+model LearningProfile {
+  id                String        @id @default(cuid())
+  userId            String        @unique
+  targetScore       Int? // e.g., TOEIC 800, IELTS 7.0
+  targetExam        ExamType?
+  targetDate        DateTime?
+  currentLevel      EnglishLevel?
+  weakAreas         Json? // ["grammar.tenses", "vocab.business"]
+  strongAreas       Json?
+  preferredTopics   Json?
+  studyHoursPerWeek Int           @default(5)
+  dailyGoalMins     Int           @default(15)
+  lastAnalyzedAt    DateTime?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  @@map("learning_profiles")
+}
+
+// ============================================
+// Course Certificates
+// ============================================
+
+model Certificate {
+  id            String   @id @default(cuid())
+  userId        String
+  courseId      String
+  finalScore    Int // Final test score (0-100)
+  issuedAt      DateTime @default(now())
+  certificateNo String   @unique // e.g., "CERT-2024-00001"
+  imageUrl      String? // Generated certificate image
+  pdfUrl        String? // Generated PDF
+
+  @@index([userId])
+  @@index([courseId])
+  @@map("certificates")
+}
+
+// ============================================
+// Enums
+// ============================================
+
+enum Locale {
+  EN  // English
+  VI  // Vietnamese
+  KO  // Korean
+  JA  // Japanese
+  ZH  // Chinese
+  ES  // Spanish
+  FR  // French
+  DE  // German
+  TH  // Thai
+  ID  // Indonesian
+  PT  // Portuguese
+  RU  // Russian
+  AR  // Arabic
+}
+
+enum UserStatus {
+  ACTIVE
+  DEACTIVATED
+  BANNED
+}
+
+enum EnglishLevel {
+  BEGINNER
+  ELEMENTARY
+  INTERMEDIATE
+  UPPER_INTERMEDIATE
+  ADVANCED
+}
+
+enum Skill {
+  LISTENING
+  SPEAKING
+  READING
+  WRITING
+}
+
+enum ExamType {
+  PLACEMENT_TEST
+  PRACTICE_TEST
+  MOCK_TEST
+  TOEIC
+  IELTS
+  VSTEP
+  APTIS
+  CAMBRIDGE
+}
+
+enum QuestionType {
+  MULTIPLE_CHOICE
+  TRUE_FALSE
+  FILL_IN_BLANK
+  ESSAY
+  LISTENING
+  SPEAKING
+  MATCHING
+  ORDERING
+  DRAG_DROP
+  SHORT_ANSWER
+}
+
+enum ExerciseType {
+  QUIZ
+  FILL_IN_BLANK
+  MATCHING
+  ORDERING
+  DRAG_DROP
+  TRUE_FALSE
+  CLOZE
+}
+
+enum WritingType {
+  ESSAY
+  EMAIL
+  LETTER
+  REPORT
+  SUMMARY
+  ARTICLE
+}
+
+enum PostStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum PostType {
+  DISCUSSION
+  QUESTION
+  POLL
+  ANNOUNCEMENT
+}
+
+enum ReactionType {
+  LIKE
+  LOVE
+  HAHA
+  WOW
+  SAD
+  ANGRY
+  HELPFUL
+  INSIGHTFUL
+  CELEBRATE
+}
+
+enum ReportReason {
+  SPAM
+  HARASSMENT
+  INAPPROPRIATE
+  OFF_TOPIC
+  OTHER
+}
+
+enum ReportStatus {
+  PENDING
+  REVIEWED
+  RESOLVED
+  DISMISSED
+}
+
+enum CourseCategory {
+  GENERAL
+  BUSINESS
+  ACADEMIC
+  EXAM_PREP
+  TRAVEL
+  KIDS
+}
+
+enum LessonType {
+  VIDEO
+  ARTICLE
+  QUIZ
+  EXERCISE
+  ASSIGNMENT
+}
+
+// ============================================
+// Changelog System (Admin-managed)
+// ============================================
+
+model Changelog {
+  id          String        @id @default(cuid())
+  version     String        // e.g., "v1.2.0"
+  title       String        // Short title
+  content     String        @db.Text // Markdown content
+  type        ChangelogType @default(FEATURE)
+  publishedAt DateTime?     // null = draft
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  // Author info
+  authorId String?
+  author   Admin?  @relation(fields: [authorId], references: [id])
+
+  @@index([publishedAt(sort: Desc)])
+  @@index([type])
+}
+
+enum ChangelogType {
+  FEATURE     // New features
+  IMPROVEMENT // Improvements
+  FIX         // Bug fixes
+  BREAKING    // Breaking changes
+  DEPRECATED  // Deprecated features
+  SECURITY    // Security updates
+}
+
+// ============================================
+// Vocabulary Games & Leaderboard
+// ============================================
+
+model GameResult {
+  id        String   @id @default(cuid())
+  userId    String
+  gameType  GameType
+  score     Int
+  timeSpent Int      // seconds
+  accuracy  Float? // 0-100 percentage
+  streak    Int      @default(0) // consecutive correct answers in this game
+
+  // Game metadata
+  wordCount     Int // number of words in this session
+  correctCount  Int
+  wrongCount    Int
+  difficulty    EnglishLevel?
+
+  // Optional category/set tracking
+  setId         String?
+  categorySlug  String?
+
+  createdAt DateTime @default(now())
+
+  @@index([userId, gameType])
+  @@index([userId, createdAt])
+  @@index([gameType, score(sort: Desc)])
+  @@map("game_results")
+}
+
+enum GameType {
+  MULTIPLE_CHOICE
+  MATCHING
+  SCRAMBLE
+  SPELLING_BEE
+  RAPID_FIRE
+  LISTENING
+  CHALLENGE // timed quiz
+}
+
+model LeaderboardEntry {
+  id        String         @id @default(cuid())
+  userId    String
+  period    LeaderboardPeriod
+
+  // Scores with decay
+  rawScore    Int          @default(0) // original score
+  decayedScore Float       @default(0) // after time decay
+
+  // Stats
+  gamesPlayed Int          @default(0)
+  avgAccuracy Float?
+  bestStreak  Int          @default(0)
+
+  // Time tracking for decay calculation
+  lastGameAt  DateTime?
+  periodStart DateTime     // When this period started
+  periodEnd   DateTime     // When this period ends
+
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@unique([userId, period, periodStart])
+  @@index([period, decayedScore(sort: Desc)])
+  @@index([period, periodStart])
+  @@map("leaderboard_entries")
+}
+
+enum LeaderboardPeriod {
+  DAILY
+  WEEKLY
+  MONTHLY
+  ALL_TIME
+}
+
+// ============================================
+// Virtual Currency (Seeds) System
+// ============================================
+
+model SeedTransaction {
+  id        String          @id @default(cuid())
+  userId    String
+  amount    Int             // positive for earning, negative for spending
+  type      SeedTransactionType
+  reason    String          // description of why
+
+  // Optional reference to what triggered this transaction
+  referenceType String?     // "game_result", "quest", "purchase", etc.
+  referenceId   String?
+
+  balanceAfter  Int         // user's balance after this transaction
+
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([userId, type])
+  @@map("seed_transactions")
+}
+
+enum SeedTransactionType {
+  EARN_GAME       // from playing games
+  EARN_STREAK     // streak bonus
+  EARN_QUEST      // completing quests
+  EARN_BADGE      // earning badges
+  EARN_DAILY      // daily login bonus
+  SPEND_SHOP      // shop purchase
+  SPEND_POWERUP   // in-game powerups
+  ADMIN_GRANT     // admin gave seeds
+  ADMIN_DEDUCT    // admin removed seeds
+}
+
+// ============================================
+// Quest System
+// ============================================
+
+model Quest {
+  id          String     @id @default(cuid())
+  type        QuestPeriod
+  title       String
+  titleVi     String?
+  description String
+  descriptionVi String?
+  icon        String?    // emoji or icon name
+
+  // Requirements
+  requirement Json       // { action: "complete_games", count: 5, gameType?: "MATCHING" }
+
+  // Rewards
+  seedsReward Int        @default(0)
+  xpReward    Int        @default(0)
+
+  // Scheduling
+  isActive    Boolean    @default(true)
+  order       Int        @default(0)
+
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  progress    UserQuestProgress[]
+
+  @@index([type, isActive])
+  @@map("quests")
+}
+
+enum QuestPeriod {
+  DAILY
+  WEEKLY
+  MONTHLY
+  SPECIAL
+}
+
+model UserQuestProgress {
+  id        String   @id @default(cuid())
+  userId    String
+  questId   String
+  quest     Quest    @relation(fields: [questId], references: [id], onDelete: Cascade)
+
+  // Progress tracking
+  progress  Int      @default(0) // current count
+  target    Int      // required count (copied from quest.requirement.count)
+  completed Boolean  @default(false)
+  completedAt DateTime?
+
+  // Period tracking
+  periodStart DateTime
+  periodEnd   DateTime
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, questId, periodStart])
+  @@index([userId, completed])
+  @@map("user_quest_progress")
+}
+
+// ============================================
+// Shop & Inventory System
+// ============================================
+
+model UserInventory {
+  id        String       @id @default(cuid())
+  userId    String
+  itemType  ShopItemType
+  quantity  Int          @default(1)
+
+  // For time-limited items
+  expiresAt DateTime?
+
+  // When this item was activated (if applicable)
+  activatedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, itemType])
+  @@index([userId])
+  @@index([userId, expiresAt])
+  @@map("user_inventory")
+}
+
+enum ShopItemType {
+  STREAK_FREEZE
+  DOUBLE_XP
+  HINT_PACK
+  TIME_BONUS
+}
+
+// ============================================
+// NOTIFICATION SYSTEM
+// ============================================
+
+// Admin-editable notification templates
+model NotificationTemplate {
+  id       String  @id @default(cuid())
+  type     String  @unique // 'streak_reminder', 'quest_reminder', 'welcome', etc.
+  title    String // English title, supports {{variables}}
+  titleVi  String // Vietnamese title
+  body     String  @db.Text // English body
+  bodyVi   String  @db.Text // Vietnamese body
+  icon     String? // Emoji or icon URL
+  isActive Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("notification_templates")
+}
+
+// Admin broadcast notifications with scheduling
+model AdminNotification {
+  id      String  @id @default(cuid())
+  title   String
+  titleVi String
+  body    String  @db.Text
+  bodyVi  String  @db.Text
+  icon    String?
+  url     String? // Deep link when clicked
+
+  // Targeting
+  targetAll     Boolean  @default(true)
+  targetUserIds String[] @default([]) // Specific users if not all
+
+  // Scheduling
+  scheduledAt DateTime? // null = send immediately when created
+  sentAt      DateTime?
+  status      String    @default("pending") // 'pending', 'sent', 'cancelled'
+
+  // Stats
+  sentCount  Int @default(0)
+  clickCount Int @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status])
+  @@index([scheduledAt])
+  @@map("admin_notifications")
+}
+
+// ============================================
+// MULTIPLAYER QUIZ ARENA
+// ============================================
+
+model QuizRoom {
+  id         String         @id @default(cuid())
+  code       String         @unique // 6-char join code e.g. "ABC123"
+  name       String
+  hostId     String
+  status     QuizRoomStatus @default(WAITING)
+  maxPlayers Int            @default(8)
+
+  // Quiz settings
+  questionCount   Int     @default(10)
+  timePerQuestion Int     @default(15) // seconds
+  category        String? // vocabulary, grammar, etc.
+  difficulty      String? // easy, medium, hard
+
+  // Game state
+  currentQuestion Int       @default(0)
+  startedAt       DateTime?
+  endedAt         DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  participants QuizParticipant[]
+  questions    QuizRoomQuestion[]
+
+  @@index([code])
+  @@index([status])
+  @@map("quiz_rooms")
+}
+
+enum QuizRoomStatus {
+  WAITING
+  STARTING
+  IN_PROGRESS
+  FINISHED
+  CANCELLED
+}
+
+model QuizParticipant {
+  id       String  @id @default(cuid())
+  roomId   String
+  userId   String
+  nickname String
+  avatar   String?
+
+  // Scoring
+  score  Int  @default(0)
+  streak Int  @default(0) // consecutive correct answers
+  rank   Int? // final rank
+
+  // Stats
+  correctAnswers  Int   @default(0)
+  totalAnswers    Int   @default(0)
+  avgResponseTime Float @default(0)
+
+  isHost   Boolean  @default(false)
+  isReady  Boolean  @default(false)
+  joinedAt DateTime @default(now())
+
+  room    QuizRoom     @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  answers QuizAnswer[]
+
+  @@unique([roomId, userId])
+  @@index([roomId])
+  @@map("quiz_participants")
+}
+
+model QuizRoomQuestion {
+  id            String @id @default(cuid())
+  roomId        String
+  questionIndex Int
+
+  word          String
+  questionType  String // 'meaning', 'spelling', 'audio', 'fill_blank'
+  questionText  String
+  options       Json   // string[]
+  correctAnswer Int // index of correct option
+  imageUrl      String?
+  audioUrl      String?
+
+  startedAt DateTime?
+  endedAt   DateTime?
+
+  room    QuizRoom     @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  answers QuizAnswer[]
+
+  @@unique([roomId, questionIndex])
+  @@index([roomId])
+  @@map("quiz_room_questions")
+}
+
+model QuizAnswer {
+  id            String @id @default(cuid())
+  participantId String
+  questionId    String
+
+  answer       Int // selected option index
+  isCorrect    Boolean
+  responseTime Int     @default(0) // milliseconds
+  pointsEarned Int     @default(0)
+
+  answeredAt DateTime @default(now())
+
+  participant QuizParticipant  @relation(fields: [participantId], references: [id], onDelete: Cascade)
+  question    QuizRoomQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([participantId, questionId])
+  @@map("quiz_answers")
+}
+
+// Match history for stats
+model QuizMatchHistory {
+  id     String @id @default(cuid())
+  roomId String
+  userId String
+
+  rank        Int
+  score       Int
+  correct     Int
+  total       Int
+  xpEarned    Int @default(0)
+  seedsEarned Int @default(0)
+
+  playedAt DateTime @default(now())
+
+  @@index([userId])
+  @@map("quiz_match_history")
+}

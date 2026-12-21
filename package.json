@@ -1,0 +1,40 @@
+{
+  "name": "grow-english-web",
+  "private": true,
+  "packageManager": "bun@1.4.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "format": "biome format --write .",
+    "check": "biome check .",
+    "validate": "biome check --write . && turbo run lint && turbo run type-check",
+    "type-check": "turbo run type-check",
+    "db:generate": "bun run --cwd packages/database db:generate",
+    "db:migrate": "turbo run db:migrate",
+    "db:push": "bun run --cwd packages/database db:push",
+    "db:seed": "bun run --cwd packages/database db:seed",
+    "db:studio": "turbo run db:studio"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.0",
+    "@types/js-cookie": "^3.0.6",
+    "@types/socket.io-client": "^3.0.0",
+    "@types/web-push": "^3.6.4",
+    "turbo": "^2.0.0"
+  },
+  "dependencies": {
+    "@nestjs/bullmq": "^11.0.4",
+    "bullmq": "^5.66.5",
+    "js-cookie": "^3.0.5",
+    "web-push": "^3.6.7"
+  },
+  "engines": {
+    "node": ">=22.0.0 <23.0.0"
+  }
+}

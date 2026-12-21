@@ -1,0 +1,1447 @@
+{
+  "home": {
+    "title": "English Learning Platform",
+    "description": "Free English learning platform"
+  },
+  "nav": {
+    "home": "Home",
+    "courses": "Courses",
+    "exams": "Exams",
+    "community": "Community",
+    "blog": "Blog",
+    "login": "Log in",
+    "getStarted": "Get Started Free",
+    "skills": "Skills",
+    "grammar": "Grammar",
+    "vocabulary": "Vocabulary",
+    "games": "Games",
+    "quizArena": "Quiz Arena",
+    "leaderboard": "Leaderboard",
+    "shop": "Shop",
+    "quests": "Quests",
+    "listening": "Listening",
+    "reading": "Reading"
+  },
+  "hero": {
+    "title": "Learn English for Free",
+    "subtitle": "Master all 4 skills — Listening, Speaking, Reading & Writing — with personalized learning paths and real exam preparation.",
+    "cta": {
+      "primary": "Take Free Placement Test",
+      "secondary": "Browse Courses"
+    },
+    "trust": "Trusted by 10,000+ learners"
+  },
+  "skills": {
+    "title": "Improve All 4 Skills",
+    "subtitle": "Comprehensive training for complete English mastery"
+  },
+  "skill": {
+    "listening": {
+      "title": "Listening",
+      "desc": "Train your ear with native speakers and real-world audio",
+      "features": ["Real-world Podcasts", "Interactive Transcripts", "Diverse Accents"]
+    },
+    "speaking": {
+      "title": "Speaking",
+      "desc": "Practice pronunciation with AI-powered feedback",
+      "features": ["AI Pronunciation Check", "Shadowing Practice", "Instant Feedback"]
+    },
+    "reading": {
+      "title": "Reading",
+      "desc": "Build comprehension with engaging texts and exercises",
+      "features": ["Click-to-Lookup", "Topic-based Articles", "Smart Quizzes"]
+    },
+    "writing": {
+      "title": "Writing",
+      "desc": "Develop writing skills with guided practice and corrections",
+      "features": ["AI Grammar Check", "Structure Tips", "Vocab Suggestions"]
+    }
+  },
+  "features": {
+    "title": "Everything You Need to Succeed"
+  },
+  "feature": {
+    "free": {
+      "title": "Free Lessons",
+      "desc": "Access hundreds of free lessons covering all topics and levels"
+    },
+    "interactive": {
+      "title": "Interactive Tutorials",
+      "desc": "Learn by doing with engaging exercises and instant feedback"
+    },
+    "community": {
+      "title": "Realtime Community",
+      "desc": "Connect with learners worldwide, ask questions, share tips"
+    },
+    "progress": {
+      "title": "Progress Tracking",
+      "desc": "Track your improvement with detailed analytics and goals"
+    }
+  },
+  "howItWorks": {
+    "title": "How It Works",
+    "step1": {
+      "title": "Take the Test",
+      "desc": "5-minute placement test to assess your current level"
+    },
+    "step2": {
+      "title": "Get Your Path",
+      "desc": "Personalized learning path based on your goals"
+    },
+    "step3": {
+      "title": "Track Progress",
+      "desc": "Monitor your improvement and celebrate milestones"
+    }
+  },
+  "testimonials": {
+    "title": "What Learners Say"
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "q1": "Is GrowEnglish really free?",
+    "a1": "Yes! GrowEnglish is 100% free. We believe quality English education should be accessible to everyone. All our courses, lessons, and features are available at no cost.",
+    "q2": "How does the placement test work?",
+    "a2": "Our 5-minute placement test assesses your current English level across all four skills. It uses adaptive questions to accurately determine your CEFR level (A1-C2), then creates a personalized learning path based on your goals.",
+    "q3": "Can I prepare for IELTS/TOEIC on GrowEnglish?",
+    "a3": "Absolutely! We offer comprehensive exam preparation courses for IELTS, TOEIC, TOEFL, and more. Our mock tests simulate real exam conditions and provide detailed feedback on your performance.",
+    "q4": "Do I need to create an account?",
+    "a4": "You can explore courses and take the placement test as a guest. However, creating a free account lets you save your progress, track your improvement, and join our community.",
+    "q5": "How can I practice speaking?",
+    "a5": "We offer AI-powered pronunciation practice, speaking exercises with instant feedback, and a community feature where you can practice with other learners worldwide."
+  },
+  "footer": {
+    "tagline": "Learn English the smart way with AI-powered personalized learning paths.",
+    "newsletter": {
+      "title": "Stay updated",
+      "subtitle": "Get the latest learning tips and updates.",
+      "placeholder": "Enter your email",
+      "button": "Subscribe"
+    },
+    "product": "Product",
+    "resources": "Resources",
+    "company": "Company",
+    "legal": "Legal",
+    "terms": "Terms of Service",
+    "privacy": "Privacy Policy",
+    "cookies": "Cookie Policy",
+    "about": "About Us",
+    "careers": "Careers",
+    "blog": "Blog",
+    "community": "Community",
+    "help": "Help Center",
+    "copyright": "© 2025 GrowEnglish. All rights reserved.",
+    "newsletterTitle": "Stay updated with us",
+    "emailPlaceholder": "Enter your email",
+    "systemStatus": "All systems normal"
+  },
+  "auth": {
+    "subtitle": "Sign in to your account to continue your learning journey",
+    "email": "Email",
+    "emailPlaceholder": "name@example.com",
+    "password": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "submit": "Sign In",
+    "noAccount": "Don't have an account?",
+    "registerLink": "Register",
+    "registerForm": {
+      "title": "Create an Account",
+      "description": "Enter your details below to create your account",
+      "name": "Full Name",
+      "namePlaceholder": "John Doe",
+      "email": "Email",
+      "emailPlaceholder": "name@example.com",
+      "password": "Password",
+      "passwordPlaceholder": "Create a password",
+      "passwordHint": "Must be at least 8 characters long",
+      "confirmPassword": "Confirm Password",
+      "confirmPasswordPlaceholder": "Confirm your password",
+      "submit": "Create Account",
+      "hasAccount": "Already have an account?",
+      "login": "Sign In",
+      "passwordMismatch": "Passwords do not match. Please check and try again.",
+      "success": "Welcome to GrowEnglish! Your account has been created.",
+      "error": "Unable to create account. This email may already be registered."
+    },
+    "or": "Or continue with",
+    "google": "Google",
+    "facebook": "Facebook",
+    "loginLink": "Sign In",
+    "loginForm": {
+      "title": "Welcome Back",
+      "subtitle": "Sign in to your account to continue your learning journey",
+      "email": "Email",
+      "emailPlaceholder": "name@example.com",
+      "password": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "forgotPassword": "Forgot password?",
+      "submit": "Sign In",
+      "noAccount": "Don't have an account?",
+      "register": "Register",
+      "or": "Or continue with",
+      "google": "Google",
+      "facebook": "Facebook",
+      "success": "Welcome back! You're now logged in.",
+      "error": "Email or password is incorrect. Please try again.",
+      "errorNetwork": "Unable to connect. Please check your internet."
+    },
+    "phone": "Phone",
+    "confirmPassword": "Confirm Password",
+    "fullName": "Full Name",
+    "rememberMe": "Remember me",
+    "forgotPassword": "Forgot password?",
+    "sendOtp": "Send OTP",
+    "continueWith": "Or continue with",
+    "haveAccount": "Already have an account?",
+    "createAccount": "Create Account",
+    "backToHome": "Back to home",
+    "loginSubtitle": "Welcome back! Please sign in to continue.",
+    "registerSubtitle": "Start your free English learning journey today.",
+    "agreeTerms": "I agree to the",
+    "termsOfService": "Terms of Service",
+    "privacyPolicy": "Privacy Policy",
+    "benefits": {
+      "loginTitle": "Welcome back to your English journey",
+      "loginSubtitle": "Continue learning where you left off. Your progress is saved and waiting for you.",
+      "registerTitle": "Begin your English learning journey",
+      "registerSubtitle": "Join thousands of learners mastering English with our scientifically proven methods.",
+      "free": "Free English Learning",
+      "startFree": "Start for Free",
+      "personalizedPaths": "Personalized learning paths",
+      "trackProgress": "Track your progress",
+      "spacedRepetition": "Spaced repetition system",
+      "accessAllSets": "Access all vocabulary sets",
+      "noCreditCard": "100% Free - No credit card required",
+      "dailyStreaks": "Track your daily streaks & progress",
+      "joinLearners": "Join {count}+ learners",
+      "learnSmarter": "Learn smarter, not harder",
+      "aiPowered": "Our AI-powered spaced repetition system helps you remember vocabulary 3x longer."
+    },
+    "social": {
+      "or": "Or continue with",
+      "comingSoon": "{provider} login coming soon!",
+      "error": "Unable to complete login. Please try again.",
+      "errorTitle": "Authentication Failed",
+      "backToLogin": "Back to Login",
+      "processing": "Completing login..."
+    }
+  },
+  "dashboard": {
+    "welcome": "Welcome back",
+    "learner": "Learner",
+    "subtitle": "Ready to continue your vocabulary journey?",
+    "streak": "Streak",
+    "days": "days",
+    "learned": "Learned",
+    "words": "words",
+    "coursesTitle": "Your Vocabulary Courses",
+    "coursesSubtitle": "Pick up where you left off or start a new topic.",
+    "continue": "Continue",
+    "startLearning": "Start Learning",
+    "todayPlan": "Today's Plan",
+    "recommended": "Recommended for You",
+    "title": "Your Progress Dashboard",
+    "backToVocabulary": "Back to Vocabulary",
+    "totalWords": "Total Words",
+    "mastered": "Mastered",
+    "dueReview": "Due Review",
+    "inProgress": "In Progress",
+    "continueLearning": "Continue Learning",
+    "wordsCompleted": "words completed",
+    "reviewNow": "Review Now",
+    "reviewDescription": "You have {count} words ready for review",
+    "startReview": "Start Review",
+    "achievements": "Achievements",
+    "loginRequired": "Login Required",
+    "loginDescription": "Please login to view your progress.",
+    "login": "Log in"
+  },
+  "common": {
+    "viewAll": "View all",
+    "startNow": "Start Now",
+    "learnMore": "Learn More",
+    "free": "Free",
+    "minutes": "minutes",
+    "lessons": "lessons",
+    "level": "Level"
+  },
+  "grammar": {
+    "badge": "Grammar Mastery",
+    "title": "Learn English Grammar",
+    "description": "From basic to advanced — learn grammar with detailed theory, practice exercises, and instant feedback.",
+    "stats": {
+      "topics": "Topics",
+      "lessons": "Lessons",
+      "exercises": "Exercises",
+      "free": "Free"
+    },
+    "card": {
+      "lessons": "lessons",
+      "free": "free",
+      "viewLessons": "View lessons",
+      "collapse": "Collapse"
+    },
+    "cta": {
+      "title": "Check Your Level",
+      "description": "Take a quick test to determine your level and get a suitable learning path.",
+      "button": "Take Placement Test"
+    },
+    "practice": {
+      "back": "Back to Grammar",
+      "dailyPractice": "Daily Practice",
+      "question": "Question",
+      "allDone": "All Done for Today!",
+      "allDoneDesc": "You've completed all your practice items. Come back tomorrow for more!",
+      "learnMore": "Learn More Grammar",
+      "sessionComplete": "Session Complete!",
+      "greatJob": "Great job on your practice today!",
+      "correct": "Correct",
+      "wrong": "Wrong",
+      "incorrect": "Incorrect",
+      "accuracy": "Accuracy",
+      "practiceAgain": "Practice Again",
+      "continueLearning": "Continue Learning",
+      "multipleChoice": "Multiple Choice",
+      "fillBlank": "Fill in the Blank",
+      "errorCorrection": "Error Correction",
+      "wordReorder": "Word Reorder",
+      "typeAnswer": "Type your answer...",
+      "correctAnswer": "Correct answer",
+      "findError": "Find and correct the error in the sentence above.",
+      "writeCorrected": "Write the corrected sentence...",
+      "reorderWords": "Arrange the words to form a correct sentence.",
+      "clickWords": "Click words to build your sentence",
+      "checkAnswer": "Check Answer",
+      "checking": "Checking...",
+      "next": "Next"
+    }
+  },
+  "vocabulary": {
+    "hero": {
+      "badge": "Smart Vocabulary Learning with AI",
+      "title": "Improve Your Vocabulary Every Day",
+      "subtitle": "Master vocabulary effectively with Spaced Repetition, interactive flashcards, and detailed progress tracking",
+      "start": "Start Learning Free",
+      "learnMore": "Learn More"
+    },
+    "stats": {
+      "topics": "Vocabulary Sets",
+      "words": "Words",
+      "learned": "Learned",
+      "learners": "Learners"
+    },
+    "features": {
+      "title": "Why Choose Us?",
+      "subtitle": "Scientific method combined with modern technology",
+      "spacedRepetition": {
+        "title": "Spaced Repetition",
+        "desc": "Smart review system helps you remember longer"
+      },
+      "progressTracking": {
+        "title": "Progress Tracking",
+        "desc": "View detailed learning history and mastered words"
+      },
+      "streaks": {
+        "title": "Streaks & Badges",
+        "desc": "Stay motivated with learning streaks and achievements"
+      },
+      "adaptive": {
+        "title": "Adaptive Learning",
+        "desc": "Content adapts to your proficiency level"
+      }
+    },
+    "topics": {
+      "title": "Choose Your Learning Path",
+      "subtitle": "Start from basic to advanced depending on your level",
+      "words": "words",
+      "start": "Start Learning"
+    },
+    "search": {
+      "placeholder": "Search vocabulary sets...",
+      "allLevels": "All Levels",
+      "beginner": "Beginner",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced"
+    },
+    "social": {
+      "title": "Join Our Learning Community",
+      "subtitle": "Thousands have improved their vocabulary with our method",
+      "benefits": {
+        "anytime": "Learn anytime, anywhere",
+        "noAds": "No annoying ads",
+        "free": "Completely free",
+        "secure": "Data is secure"
+      },
+      "cta": "Sign Up Free"
+    },
+    "auth": {
+      "loginRequired": "Log in to start learning and save your progress",
+      "startJourney": "Start your vocabulary journey",
+      "createAccount": "Create a free account and start now"
+    },
+    "dashboard": {
+      "welcome": "Welcome",
+      "learner": "learner",
+      "subtitle": "Continue your vocabulary learning journey today",
+      "streak": "Streak",
+      "days": "days",
+      "learned": "Learned",
+      "words": "words",
+      "coursesTitle": "Your Vocabulary Sets",
+      "coursesSubtitle": "Continue learning or start a new set",
+      "continue": "Continue Learning",
+      "startLearning": "Start Learning",
+      "toast": {
+        "again": "Marked for review",
+        "hard": "Marked as Hard",
+        "good": "Marked as Good",
+        "easy": "Marked as Easy",
+        "correct": "Correct!",
+        "incorrect": "Incorrect! Try again or see answer."
+      }
+    }
+  },
+  "exams": {
+    "badge": "Exams & Tests",
+    "title": "Tests & Assessments",
+    "description": "Evaluate your level with standard IELTS, TOEIC tests and more.",
+    "stats": {
+      "total": "Total Tests",
+      "completed": "Completed",
+      "avgScore": "Avg Score"
+    },
+    "card": {
+      "questions": "questions",
+      "score": "Score",
+      "retry": "Retry",
+      "start": "Start"
+    },
+    "cta": {
+      "title": "Free Level Test",
+      "description": "Take the Placement Test to identify your level and get a personalized path.",
+      "button": "Take Placement Test"
+    },
+    "toeic": {
+      "title": "TOEIC Practice Tests",
+      "subtitle": "Prepare for your TOEIC exam with realistic practice tests",
+      "fullTest": "Full Test",
+      "miniTest": "Mini Test",
+      "listening": "Listening",
+      "reading": "Reading",
+      "questions": "questions",
+      "minutes": "minutes",
+      "startTest": "Start Test",
+      "continueTest": "Continue Test",
+      "viewResults": "View Results",
+      "score": "Score",
+      "time": "Time",
+      "completed": "Completed"
+    }
+  },
+  "skillsPage": {
+    "badge": "4 Skills",
+    "title": "Master 4 Skills",
+    "description": "Comprehensively develop 4 skills: Listening, Speaking, Reading, Writing with interactive lessons.",
+    "card": {
+      "lessons": "lessons",
+      "progress": "Progress",
+      "continue": "Continue Learning"
+    },
+    "cta": {
+      "title": "Daily Practice",
+      "description": "Spend 15 minutes a day to improve your English skills.",
+      "button": "Start Daily Practice"
+    },
+    "guest": {
+      "title": "Master English Skills",
+      "description": "Develop all 4 key language skills with our interactive lessons and AI-powered feedback.",
+      "card": {
+        "start": "Start Learning",
+        "explore": "Explore Lessons"
+      }
+    }
+  },
+  "coursesPage": {
+    "title": "Explore Courses",
+    "description": "Discover free courses designed to help you master English",
+    "searchPlaceholder": "Search courses...",
+    "filters": {
+      "level": "Level",
+      "allLevels": "All Levels",
+      "goal": "Goal",
+      "allGoals": "All Goals",
+      "exam": "Exam",
+      "allExams": "All Exams",
+      "more": "More Filters"
+    },
+    "results": {
+      "showing": "Showing {count} courses",
+      "sort": {
+        "label": "Sort by",
+        "recommended": "Recommended",
+        "popular": "Most Popular",
+        "newest": "Newest",
+        "rating": "Highest Rated"
+      }
+    },
+    "loadMore": "Load more"
+  },
+  "placementTest": {
+    "badge": "Placement Test",
+    "title": "Check your English level",
+    "description": "Take a quick test to determine your level and get suitable course recommendations. The test consists of 15 questions and takes about 10 minutes.",
+    "duration": "10 minutes",
+    "durationLabel": "Test duration",
+    "questions": "15 questions",
+    "questionsLabel": "Multiple levels",
+    "levels": "Accurate assessment",
+    "startButton": "Start Test",
+    "freeNote": "Free • No registration required",
+    "quiz": {
+      "question": "Question",
+      "next": "Next",
+      "finish": "Finish"
+    },
+    "results": {
+      "title": "Your Results",
+      "congratulations": "Congratulations on completing the test!",
+      "yourLevel": "Your level",
+      "correct": "Correct",
+      "score": "Score",
+      "time": "Time",
+      "recommended": "Recommended courses for you:",
+      "retry": "Retry",
+      "home": "Home",
+      "viewCourses": "View Courses"
+    }
+  },
+  "authModal": {
+    "title": "🔒 Log in to continue",
+    "defaultMessage": "You need to log in to access learning features and save your progress.",
+    "featuresTitle": "✨ Features when logged in:",
+    "features": {
+      "progress": "📚 Save your learning progress",
+      "srs": "🎯 Smart review system (Spaced Repetition)",
+      "streaks": "🏆 Track streaks and achievements",
+      "sets": "📁 Create your own vocabulary sets"
+    },
+    "buttons": {
+      "register": "Register",
+      "login": "Log in"
+    },
+    "footer": "100% Free • No credit card required"
+  },
+  "profile": {
+    "title": "Profile Settings",
+    "subtitle": "Manage your account information and preferences",
+    "backToVocabulary": "Back to Vocabulary",
+    "displayName": "Display Name",
+    "namePlaceholder": "Enter your name",
+    "noName": "No name set",
+    "save": "Save",
+    "saved": "Saved!",
+    "stats": {
+      "title": "Learning Statistics",
+      "streak": "Day Streak",
+      "wordsLearned": "Words Learned",
+      "setsCompleted": "Sets Completed",
+      "daysActive": "Days Active"
+    }
+  },
+  "review": {
+    "backToVocabulary": "Back to Vocabulary",
+    "loginRequired": "Login Required",
+    "loginDescription": "Please login to access your daily review words.",
+    "login": "Log in",
+    "allDone": "All Caught Up!",
+    "allDoneDescription": "You have no words to review right now. Keep learning to add more!",
+    "continueLearning": "Continue Learning",
+    "sessionComplete": "Session Complete!",
+    "reviewed": "You reviewed {count} words",
+    "reviewMore": "Review More",
+    "due": "due",
+    "mastered": "mastered",
+    "progress": "Progress",
+    "tapToReveal": "Tap to reveal answer",
+    "doYouKnow": "Did you know this word?",
+    "again": "Again",
+    "gotIt": "Got it!",
+    "title": "Daily Review",
+    "subtitle": "Master your vocabulary with spaced repetition.",
+    "loading": "Loading cards...",
+    "correct": "Correct",
+    "hard": "Hard",
+    "good": "Good",
+    "easy": "Easy",
+    "reviewAgain": "Review Again",
+    "dailyReviewReady": "Daily Review Ready",
+    "dailyReviewDesc": "You have cards due for review. Keep your streak alive and strengthen your memory!",
+    "startReview": "Start Review"
+  },
+  "wordlists": {
+    "title": "My Wordlists",
+    "subtitle": "Organize your vocabulary into custom collections",
+    "backToVocabulary": "Back to Vocabulary",
+    "newWordlist": "New Wordlist",
+    "createTitle": "Create New Wordlist",
+    "createDescription": "Give your wordlist a name to start collecting vocabulary",
+    "namePlaceholder": "e.g., IELTS Speaking Topics",
+    "cancel": "Cancel",
+    "create": "Create",
+    "createWordlist": "Create Wordlist",
+    "empty": "No wordlists yet",
+    "emptyDescription": "Create your first wordlist to start organizing your vocabulary",
+    "words": "words",
+    "loginRequired": "Login Required",
+    "loginDescription": "Please login to manage your wordlists.",
+    "login": "Log in",
+    "enterName": "Please enter a wordlist name",
+    "created": "Created wordlist: {name}",
+    "deleted": "Deleted wordlist: {name}",
+    "createError": "Failed to create wordlist",
+    "deleteError": "Failed to delete wordlist"
+  },
+  "shared": {
+    "backToVocabulary": "Back to Vocabulary",
+    "sharedBy": "Shared by {name}",
+    "words": "words",
+    "copyLink": "Copy Link",
+    "addToMyLists": "Add to My Lists",
+    "cloning": "Cloning...",
+    "loginToClone": "Please login to clone this wordlist",
+    "cloned": "Wordlist added to your lists!",
+    "cloneError": "Failed to clone wordlist",
+    "linkCopied": "Link copied to clipboard!",
+    "notFound": "Wordlist Not Found",
+    "notFoundDescription": "This shared wordlist may have been removed or the link is invalid."
+  },
+  "challenge": {
+    "title": "Vocabulary Challenge",
+    "description": "Test your vocabulary knowledge in a timed quiz!",
+    "questions": "questions",
+    "start": "Start Challenge",
+    "backToVocabulary": "Back to Vocabulary",
+    "translateThis": "What's the translation?",
+    "gameOver": "Challenge Complete!",
+    "points": "points",
+    "questionsAnswered": "Answered {count} of {total} questions",
+    "playAgain": "Play Again"
+  },
+  "assistant": {
+    "title": "Vocab Assistant",
+    "welcome": "Hi! I'm your vocabulary helper.",
+    "hint": "Type any English word to get its definition.",
+    "placeholder": "Type a word...",
+    "wordNotFound": "Sorry, I couldn't find \"{word}\" in the dictionary.",
+    "error": "Oops! Something went wrong. Please try again."
+  },
+  "aboutPage": {
+    "title": "About Us",
+    "p1": "GrowEnglish is a platform dedicated to helping you master the English language through personalized learning paths, interactive exercises, and a supportive community.",
+    "p2": "Our mission is to make quality English education accessible to everyone. We believe that learning a new language opens doors to new opportunities, cultures, and connections.",
+    "p3": "Founded in 2025, we combine cutting-edge AI technology with proven pedagogical methods to create an effective and engaging learning experience."
+  },
+  "careersPage": {
+    "title": "Careers",
+    "description": "Join us in our mission to democratize English language learning. We are always looking for passionate individuals to join our growing team.",
+    "noOpeningsTitle": "No open positions currently",
+    "noOpeningsDesc": "We don't have any open positions right now, but check back soon!"
+  },
+  "helpPage": {
+    "title": "Help Center",
+    "subtitle": "How can we help you today?",
+    "searchPlaceholder": "Search for help...",
+    "categories": {
+      "gettingStarted": "Getting Started",
+      "account": "Account & Billing",
+      "features": "Learning Features",
+      "support": "Technical Support"
+    },
+    "findAnswers": "Find answers to common questions about {category}."
+  },
+  "termsPage": {
+    "title": "Terms of Service",
+    "intro": "Please read these terms and conditions carefully before using our service.",
+    "sections": {
+      "acceptance": {
+        "title": "1. Acceptance of Terms",
+        "content": "By accessing and using GrowEnglish, you accept and agree to be bound by the terms and provision of this agreement."
+      },
+      "usage": {
+        "title": "2. Use of Service",
+        "content": "Our service is provided for personal, non-commercial educational use. You agree not to misuse or attempt to disrupt the service."
+      },
+      "accounts": {
+        "title": "3. User Accounts",
+        "content": "You are responsible for maintaining the confidentiality of your account and password. You agree to accept responsibility for all activities that occur under your account."
+      },
+      "content": {
+        "title": "4. Content",
+        "content": "All content provided on this platform is the property of GrowEnglish or its content suppliers and protected by international copyright laws."
+      }
+    }
+  },
+  "privacyPage": {
+    "title": "Privacy Policy",
+    "intro": "Your privacy is important to us. This policy explains how we collect and use your personal information.",
+    "sections": {
+      "collection": {
+        "title": "Information We Collect",
+        "content": "We collect information you provide directly to us, such as when you create an account, update your profile, or contact customer support."
+      },
+      "usage": {
+        "title": "How We Use Your Information",
+        "content": "We use the information we collect to provide, maintain, and improve our services, to develop new ones, and to protect GrowEnglish and our users."
+      },
+      "protection": {
+        "title": "Data Protection",
+        "content": "We care about the security of your information and use commercially reasonable safeguards to preserve the integrity and security of all information collected through the service."
+      }
+    }
+  },
+  "cookiesPage": {
+    "title": "Cookie Policy",
+    "intro": "This Cookie Policy explains how GrowEnglish uses cookies and similar technologies to recognize you when you visit our website.",
+    "sections": {
+      "whatAreCookies": {
+        "title": "What are cookies?",
+        "content": "Cookies are small data files that are placed on your computer or mobile device when you visit a website. They are widely used to make websites work more efficiently."
+      },
+      "usage": {
+        "title": "How we use cookies",
+        "content": "We use cookies to:"
+      },
+      "choices": {
+        "title": "Your Choices",
+        "content": "You can set your browser to refuse all or some browser cookies, or to alert you when websites set or access cookies."
+      }
+    },
+    "list": {
+      "auth": "Authenticate users and prevent fraudulent use of user accounts",
+      "prefs": "Remember your preferences and settings",
+      "analytics": "Understand how people use our service",
+      "marketing": "Improve our marketing campaigns"
+    }
+  },
+  "community": {
+    "title": "Community & Discussion",
+    "subtitle": "Join our learning community",
+    "description": "Connect with fellow learners, share tips, ask questions, and practice together.",
+    "createPost": "Create Post",
+    "trending": "Trending Discussions",
+    "categoryPosts": "{category} Posts",
+    "noPosts": "No posts found",
+    "beFirst": "Be the first to start a conversation!",
+    "joinConversation": "Join the conversation",
+    "signInToPost": "Sign in to post, comment, and connect with other learners.",
+    "categories": "Categories",
+    "clear": "Clear",
+    "activeMembers": "Active Members",
+    "onlineNow": "Members online now",
+    "newPost": {
+      "title": "Create New Post",
+      "subtitle": "Share your thoughts, ask questions, or start a discussion.",
+      "success": "Post created successfully! waits for admin approval.",
+      "error": "Failed to create post",
+      "requiredFields": "Please fill in all required fields",
+      "form": {
+        "title": "Title",
+        "titlePlaceholder": "What's on your mind?",
+        "category": "Category",
+        "categoryPlaceholder": "Select a category",
+        "type": "Post Type",
+        "typePlaceholder": "Select post type",
+        "types": {
+          "discussion": "Discussion",
+          "question": "Question",
+          "poll": "Poll",
+          "announcement": "Announcement"
+        },
+        "content": "Content",
+        "contentPlaceholder": "Write your post content here...",
+        "markdownSupported": "Markdown is supported.",
+        "tags": "Tags (comma separated)",
+        "tagsPlaceholder": "ielts, vocabulary, grammar",
+        "cancel": "Cancel",
+        "submit": "Create Post"
+      }
+    },
+    "myPosts": {
+      "title": "My Posts",
+      "subtitle": "Manage your contributions to the community.",
+      "createFirst": "Create First Post",
+      "noPosts": "No posts yet",
+      "startSharing": "Start sharing your journey with the community!",
+      "published": "Published",
+      "comments": "comments",
+      "loading": "Loading...",
+      "actions": {
+        "view": "View",
+        "edit": "Edit",
+        "delete": "Delete"
+      }
+    },
+    "post": {
+      "backToCommunity": "Back to Community",
+      "likes": "Likes",
+      "comments": "Comments",
+      "report": "Report",
+      "reply": "Reply",
+      "like": "Like",
+      "loadingComments": "Loading comments...",
+      "noComments": "No comments yet. Be the first to share your thoughts!",
+      "replyingTo": "Replying to",
+      "replyPlaceholder": "Reply to {name}...",
+      "commentPlaceholder": "What are your thoughts?",
+      "cancel": "Cancel",
+      "postReply": "Post Reply",
+      "postComment": "Post Comment",
+      "success": {
+        "commentAdded": "Comment added successfully"
+      },
+      "error": {
+        "fetchPost": "Failed to fetch post",
+        "fetchComments": "Failed to fetch comments",
+        "addComment": "Failed to add comment"
+      }
+    }
+  },
+  "admin": {
+    "common": {
+      "loading": "Loading...",
+      "save": "Save",
+      "cancel": "Cancel",
+      "edit": "Edit",
+      "delete": "Delete",
+      "create": "Create",
+      "add": "Add",
+      "actions": "Actions",
+      "confirm": "Confirm",
+      "confirmDelete": "Are you sure you want to delete?",
+      "success": "Success",
+      "error": "Error",
+      "accessDenied": "Access Denied",
+      "refresh": "Refresh",
+      "retry": "Retry",
+      "search": "Search",
+      "viewAll": "View all",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page",
+      "of": "of",
+      "noData": "No data",
+      "published": "Published",
+      "draft": "Draft",
+      "all": "All",
+      "filter": "Filter",
+      "downloadReport": "Download Report",
+      "saveChanges": "Save Changes"
+    },
+    "dashboard": {
+      "title": "Admin Dashboard",
+      "welcome": "Welcome back! Here's what's happening today.",
+      "viewAnalytics": "View Analytics",
+      "totalUsers": "Total Users",
+      "activeUsers": "Active Users",
+      "totalCourses": "Total Courses",
+      "completionRate": "Completion Rate",
+      "last7Days": "Last 7 days",
+      "average": "Average",
+      "recentActivity": "Recent Activity",
+      "noActivity": "No recent activity",
+      "quickActions": "Quick Actions",
+      "addNewCourse": "Add New Course",
+      "viewReports": "View Reports",
+      "manageUsers": "Manage Users",
+      "contentReview": "Content Review",
+      "platformHealth": "Platform Health",
+      "apiStatus": "API Status",
+      "database": "Database",
+      "storage": "Storage",
+      "healthy": "Healthy",
+      "connected": "Connected",
+      "used": "Used",
+      "contentOverview": "Content Overview",
+      "totalLessons": "Total Lessons",
+      "vocabularyWords": "Vocabulary Words",
+      "newUsersThisWeek": "New Users This Week",
+      "failedToLoad": "Failed to load dashboard"
+    },
+    "placementTest": {
+      "title": "Placement Test Questions",
+      "description": "Manage questions for the placement test assessment",
+      "addQuestion": "Add Question",
+      "totalQuestions": "Total Questions",
+      "published": "Published",
+      "filters": "Filters",
+      "searchPlaceholder": "Search questions...",
+      "filterByLevel": "Filter by level",
+      "filterByCategory": "Filter by category",
+      "allCategories": "All Categories",
+      "questions": "Questions",
+      "editHint": "Click on a question to edit it",
+      "noQuestions": "No questions found. Create your first question to get started.",
+      "deleteConfirm": "Are you sure you want to delete this question?",
+      "categories": {
+        "grammar": "Grammar",
+        "vocabulary": "Vocabulary",
+        "reading": "Reading",
+        "listening": "Listening"
+      }
+    },
+    "users": {
+      "title": "Users Management",
+      "registeredUsers": "registered users",
+      "searchPlaceholder": "Search by name or email...",
+      "filterByLevel": "Filter by level",
+      "allLevels": "All Levels",
+      "user": "User",
+      "level": "Level",
+      "activity": "Activity",
+      "joined": "Joined",
+      "words": "words",
+      "courses": "courses",
+      "noName": "No name",
+      "notSet": "Not set",
+      "noUsers": "No users found",
+      "userDetails": "User Details",
+      "viewInfo": "View user information and activity",
+      "wordsLearned": "Words Learned",
+      "coursesEnrolled": "Courses Enrolled",
+      "activeCourses": "Active Courses",
+      "memberSince": "Member since",
+      "editUser": "Edit User",
+      "updateInfo": "Update user information",
+      "name": "Name",
+      "enterName": "Enter name",
+      "englishLevel": "English Level",
+      "selectLevel": "Select level",
+      "deleteUser": "Delete User",
+      "deleteConfirm": "Are you sure you want to delete",
+      "deleteWarning": "This action cannot be undone and will remove all user data.",
+      "status": "Status",
+      "active": "Active",
+      "deactivated": "Deactivated",
+      "banned": "Banned",
+      "ban": "Ban",
+      "deactivate": "Deactivate",
+      "reactivate": "Reactivate",
+      "reason": "Reason",
+      "reasonPlaceholder": "Enter reason...",
+      "banSuccess": "User banned successfully",
+      "deactivateSuccess": "User deactivated successfully",
+      "reactivateSuccess": "User reactivated successfully",
+      "viewDetails": "View details",
+      "editUserTitle": "Edit User"
+    },
+    "courses": {
+      "title": "Courses Management",
+      "totalCourses": "courses total",
+      "searchPlaceholder": "Search courses...",
+      "addCourse": "Add Course",
+      "noCourses": "No courses found",
+      "lessons": "lessons",
+      "students": "students"
+    },
+    "blog": {
+      "title": "Blog Management",
+      "posts": "posts",
+      "searchPlaceholder": "Search posts...",
+      "addPost": "Add Post",
+      "noPosts": "No posts found",
+      "views": "views",
+      "featured": "Featured",
+      "status": "Status"
+    },
+    "community": {
+      "title": "Community Management",
+      "posts": "posts",
+      "pending": "Pending",
+      "approve": "Approve",
+      "reject": "Reject",
+      "hide": "Hide"
+    },
+    "vocabulary": {
+      "title": "Vocabulary Management",
+      "words": "words",
+      "addWord": "Add Word",
+      "searchPlaceholder": "Search words..."
+    },
+    "grammar": {
+      "title": "Grammar Management",
+      "rules": "rules",
+      "addRule": "Add Rule"
+    },
+    "skills": {
+      "title": "Skills Management",
+      "skill": "skill"
+    },
+    "flashcards": {
+      "title": "Flashcards Management",
+      "decks": "decks",
+      "cards": "cards"
+    },
+
+    "analytics": {
+      "title": "Analytics",
+      "overview": "Overview",
+      "userGrowth": "User Growth",
+      "engagement": "Engagement"
+    },
+    "progress": {
+      "title": "Learning Progress",
+      "completed": "Completed",
+      "inProgress": "In Progress"
+    },
+    "settings": {
+      "title": "Settings",
+      "general": "General",
+      "notifications": "Notifications",
+      "security": "Security"
+    },
+    "login": {
+      "title": "Admin Login",
+      "email": "Email",
+      "password": "Password",
+      "signIn": "Sign In",
+      "subtitle": "Access the admin control panel",
+      "controlPanelTitle": "Admin Control Panel",
+      "controlPanelDesc": "Manage the entire GrowEnglish learning platform from one place.",
+      "highSecurityTitle": "High Security",
+      "highSecurityDesc": "Multi-layer authentication & data encryption",
+      "completeManagementTitle": "Complete Management",
+      "completeManagementDesc": "Users, Courses, Blog, Grammar & Skills",
+      "backToHome": "Back to Home",
+      "learnerQuestion": "Are you a learner?",
+      "learnerLogin": "Login here",
+      "invalidCredentials": "The email or password you entered is incorrect. Please try again."
+    },
+    "roles": {
+      "title": "Roles & Staff",
+      "rolesSection": "Roles",
+      "staffSection": "Staff",
+      "newRole": "New Role",
+      "newAdmin": "New Admin",
+      "editRole": "Edit Role",
+      "createRole": "Create Role",
+      "editAdmin": "Edit Admin",
+      "createAdmin": "New Admin",
+      "roleName": "Role Name",
+      "description": "Description",
+      "permissions": "Permissions",
+      "staffCount": "Staff Count",
+      "name": "Name",
+      "email": "Email",
+      "password": "Password",
+      "passwordHint": "(Leave empty to keep current)",
+      "role": "Role",
+      "selectRole": "Select a role",
+      "noRole": "No Role",
+      "customPerms": "+Custom",
+      "roleDeleted": "Role deleted",
+      "roleSaved": "Role saved successfully",
+      "adminSaved": "Admin saved successfully",
+      "errorLoading": "Error loading data",
+      "errorSaving": "Error saving",
+      "errorDeleting": "Error deleting",
+      "validation": {
+        "nameMinLength": "Name must be at least 2 characters",
+        "emailInvalid": "Invalid email address",
+        "passwordMinLength": "Password must be at least 6 characters",
+        "permissionsRequired": "At least one permission is required"
+      }
+    },
+    "levels": {
+      "beginner": "Beginner",
+      "elementary": "Elementary",
+      "intermediate": "Intermediate",
+      "upperIntermediate": "Upper Intermediate",
+      "advanced": "Advanced",
+      "proficient": "Proficient"
+    }
+  },
+  "changelog": {
+    "badge": "Changelog",
+    "title": "What's New",
+    "subtitle": "Stay updated with features, improvements, and fixes",
+    "filterAll": "All",
+    "types": {
+      "FEATURE": "Feature",
+      "IMPROVEMENT": "Improvement",
+      "FIX": "Bug Fix",
+      "BREAKING": "Breaking",
+      "DEPRECATED": "Deprecated",
+      "SECURITY": "Security"
+    },
+    "empty": "No changelog entries yet.",
+    "loadMore": "Load More",
+    "loading": "Loading..."
+  },
+  "blog": {
+    "badge": "Blog & Tips",
+    "title": "Learn English the Smart Way",
+    "subtitle": "Tips, strategies, and insights to accelerate your English learning journey.",
+    "searchPlaceholder": "Search articles...",
+    "featured": "Featured",
+    "latestArticles": "Latest Articles",
+    "viewAll": "View all",
+    "newsletter": {
+      "title": "Get Weekly English Tips",
+      "subtitle": "Subscribe to receive free learning tips, vocabulary lists, and exclusive content directly in your inbox.",
+      "emailPlaceholder": "Enter your email",
+      "subscribe": "Subscribe"
+    },
+    "categories": {
+      "all": "All",
+      "grammar": "Grammar",
+      "vocabulary": "Vocabulary",
+      "listening": "Listening",
+      "speaking": "Speaking",
+      "ielts": "IELTS",
+      "toeic": "TOEIC",
+      "business": "Business"
+    }
+  },
+  "translate": {
+    "title": "Translation Tool",
+    "subtitle": "Professional translation with advanced features",
+    "english": "English",
+    "vietnamese": "Vietnamese",
+    "enterText": "Enter text to translate...",
+    "translationPlaceholder": "Translation will appear here...",
+    "translateBtn": "Translate",
+    "translateHint": "Press Cmd/Ctrl + Enter to translate",
+    "clear": "Clear",
+    "characters": "characters",
+    "words": "words",
+    "recentTranslations": "Recent Translations",
+    "clearAll": "Clear All",
+    "errors": {
+      "enterText": "Please enter text to translate",
+      "sameLang": "Source and target languages must be different",
+      "failed": "Failed to translate. Please try again."
+    },
+    "success": {
+      "translated": "Translation complete!",
+      "copied": "Copied to clipboard",
+      "downloaded": "Downloaded!"
+    }
+  },
+  "aiChat": {
+    "title": "AI English Tutor",
+    "description": "Chat with our AI tutor to improve your English skills",
+    "subtitle": "Practice English conversation, ask grammar questions, or get vocabulary explanations instantly.",
+    "features": {
+      "conversation": "Practice Conversation",
+      "grammar": "Check Grammar",
+      "vocabulary": "Explain Vocabulary"
+    }
+  },
+  "shadowing": {
+    "title": "Shadowing Practice",
+    "subtitle": "Improve your speaking by repeating after native speakers",
+    "play": "Play",
+    "pause": "Pause",
+    "record": "Record",
+    "compare": "Compare",
+    "speed": "Speed",
+    "repeat": "Repeat",
+    "next": "Next",
+    "previous": "Previous"
+  },
+  "onboarding": {
+    "welcome": "Welcome to GrowEnglish",
+    "subtitle": "Let's personalize your learning experience",
+    "steps": {
+      "level": "Your Level",
+      "goals": "Your Goals",
+      "schedule": "Your Schedule"
+    },
+    "continue": "Continue",
+    "skip": "Skip",
+    "finish": "Get Started"
+  },
+  "leaderboard": {
+    "title": "Leaderboard",
+    "description": "Top players ranked by game score",
+    "metaDescription": "See who's leading the vocabulary games. Compete with learners worldwide!",
+    "periods": {
+      "DAILY": "Today",
+      "WEEKLY": "This Week",
+      "MONTHLY": "This Month",
+      "ALL_TIME": "All Time"
+    },
+    "games": "games",
+    "points": "pts",
+    "noPlayers": "No players yet. Be the first!",
+    "yourRank": "Your Rank",
+    "anonymous": "Anonymous"
+  },
+  "shop": {
+    "title": "Seed Shop",
+    "description": "Spend your Seeds on power-ups and rewards",
+    "yourSeeds": "Your Seeds",
+    "buy": "Buy",
+    "notEnoughSeeds": "Not Enough Seeds",
+    "playMoreGames": "Play more games to earn Seeds!",
+    "purchaseSuccess": "Purchase Successful!",
+    "itemAdded": "Item added to your inventory",
+    "howToEarn": "How to Earn Seeds",
+    "earnMethods": {
+      "games": "Play vocabulary games",
+      "streaks": "Maintain daily streaks",
+      "quests": "Complete daily quests"
+    },
+    "items": {
+      "streakFreeze": "Streak Freeze",
+      "streakFreezeDesc": "Protect your streak for one day if you miss practice",
+      "doubleXP": "Double XP (1 hour)",
+      "doubleXPDesc": "Earn double XP for all activities for 1 hour",
+      "hintPack": "Hint Pack (5 hints)",
+      "hintPackDesc": "Get 5 hints to use in vocabulary games",
+      "timeBonus": "Time Bonus",
+      "timeBonusDesc": "Get extra 30 seconds in timed games"
+    }
+  },
+  "quests": {
+    "title": "Daily Quests",
+    "description": "Complete quests to earn Seeds and XP",
+    "daily": "Daily",
+    "weekly": "Weekly",
+    "progress": "Progress",
+    "claim": "Claim",
+    "claimed": "Claimed",
+    "completed": "Completed",
+    "reward": "Reward",
+    "expiresIn": "Expires in",
+    "refreshIn": "Refreshes in",
+    "noQuests": "No quests available. Check back tomorrow!",
+    "questTypes": {
+      "playGames": "Play {count} vocabulary games",
+      "learnWords": "Learn {count} new words",
+      "maintainStreak": "Maintain your streak",
+      "perfectScore": "Get a perfect score in any game",
+      "reviewWords": "Review {count} words"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "notifications": {
+      "title": "Notifications",
+      "description": "Manage how you receive reminders and updates",
+      "notSupported": "Push notifications are not supported in your browser",
+      "enablePush": "Push Notifications",
+      "enabledDesc": "You'll receive streak reminders and quest updates",
+      "disabledDesc": "Enable to receive reminders even when not on the app",
+      "blocked": "Notifications are blocked. Please enable them in your browser settings.",
+      "testButton": "Send Test Notification",
+      "preferences": {
+        "typesTitle": "Notification Types",
+        "typesDesc": "Choose what notifications you want to receive",
+        "channelsTitle": "Notification Channels",
+        "channelsDesc": "Choose how you want to receive notifications",
+        "streakReminder": "Streak Reminders",
+        "streakReminderDesc": "Get reminded when you're about to lose your streak",
+        "questReminder": "Quest Updates",
+        "questReminderDesc": "Be notified about new and expiring quests",
+        "adminBroadcast": "Announcements",
+        "adminBroadcastDesc": "Receive news and promotional updates",
+        "byPush": "Push Notifications",
+        "byPushDesc": "Receive notifications on your device",
+        "byInApp": "In-App Notifications",
+        "byInAppDesc": "See notifications in the notification center"
+      }
+    },
+    "onboarding": {
+      "title": "App Tour",
+      "description": "Take a guided tour of the app features",
+      "replayButton": "Replay Onboarding Tour"
+    }
+  },
+  "listening": {
+    "title": "Listening Practice",
+    "description": "Improve your listening skills with dictation exercises",
+    "exercise": "Exercise",
+    "listenCarefully": "Listen to the audio carefully",
+    "writeWhatYouHear": "Write what you hear",
+    "typeHere": "Type what you heard...",
+    "checkAnswer": "Check Answer",
+    "nextExercise": "Next Exercise",
+    "correct": "Correct!",
+    "incorrect": "Incorrect",
+    "correctAnswer": "Correct answer",
+    "greatJob": "Great job! Keep practicing!",
+    "speed": "Speed",
+    "tip": "Slow down the speed if you're having trouble, or replay as many times as you need"
+  },
+  "reading": {
+    "title": "Reading Practice",
+    "description": "Improve your reading comprehension with articles and exercises",
+    "article": "Article",
+    "readCarefully": "Read the passage carefully",
+    "questions": "Questions",
+    "answerQuestions": "Answer the following questions",
+    "checkAnswers": "Check Answers",
+    "nextArticle": "Next Article",
+    "correct": "Correct!",
+    "incorrect": "Incorrect",
+    "score": "Score",
+    "readingTime": "Reading time",
+    "minutes": "min",
+    "wordsCount": "words",
+    "tip": "Take your time to understand the context before answering"
+  },
+  "quizArena": {
+    "title": "🎮 Quiz Arena",
+    "subtitle": "Compete with friends in real-time vocabulary battles!",
+    "quickJoin": {
+      "title": "Quick Join",
+      "description": "Have a room code? Enter it here!",
+      "button": "Join"
+    },
+    "createRoom": {
+      "title": "Create Room",
+      "description": "Host a game for your friends"
+    },
+    "browseRooms": {
+      "title": "Browse Rooms",
+      "description": "Join public games"
+    },
+    "stats": {
+      "title": "Your Stats",
+      "matches": "Matches",
+      "winRate": "Win Rate",
+      "topRanks": "Top 3 Finishes"
+    },
+    "howToPlay": {
+      "title": "How to Play",
+      "step1": "Create a room or join with a code",
+      "step2": "Wait for players to join (2-8 players)",
+      "step3": "Answer vocabulary questions as fast as you can",
+      "step4": "Earn points for correct answers and speed",
+      "step5": "Win XP and Seeds based on your final rank!"
+    },
+    "create": {
+      "title": "Create Room",
+      "subtitle": "Set up your quiz game",
+      "settings": {
+        "title": "Game Settings",
+        "description": "Customize your quiz experience"
+      },
+      "roomName": {
+        "label": "Room Name",
+        "placeholder": "e.g. Vocab Battle"
+      },
+      "questionCount": {
+        "label": "Questions",
+        "hint": "5-20 questions per game"
+      },
+      "timePerQuestion": {
+        "label": "Time per Question"
+      },
+      "maxPlayers": {
+        "label": "Max Players"
+      },
+      "category": {
+        "label": "Category",
+        "all": "All Categories",
+        "vocabulary": "Vocabulary",
+        "grammar": "Grammar",
+        "idioms": "Idioms"
+      },
+      "difficulty": {
+        "label": "Difficulty",
+        "mixed": "Mixed",
+        "easy": "Easy",
+        "medium": "Medium",
+        "hard": "Hard"
+      },
+      "button": "Create Room",
+      "creating": "Creating...",
+      "connecting": "Connecting to server...",
+      "notConnected": "Not connected to server"
+    },
+    "browse": {
+      "title": "Browse Rooms",
+      "subtitle": "Join a public game",
+      "noRooms": "No rooms available",
+      "noRoomsDesc": "Be the first to create a room!",
+      "createNew": "Create New Room",
+      "refresh": "Refresh",
+      "players": "players",
+      "join": "Join"
+    },
+    "room": {
+      "loading": "Loading...",
+      "players": "players",
+      "copied": "Copied!",
+      "questions": "Questions",
+      "perQuestion": "Per Question",
+      "category": "Category",
+      "players_title": "Players",
+      "waitingForPlayer": "Waiting...",
+      "startGame": "Start Game",
+      "waitingForReady": "Waiting for players to ready up...",
+      "ready": "Ready!",
+      "readyUp": "Ready Up",
+      "starting": "Get Ready!",
+      "connectionLost": "Connection lost",
+      "reconnecting": "Reconnecting..."
+    },
+    "results": {
+      "title": "Game Over!",
+      "yourRank": "You placed",
+      "leaderboard": "Final Standings",
+      "playAgain": "Play Again"
+    }
+  },
+  "games": {
+    "title": "Vocabulary Games",
+    "subtitle": "Learn words the fun way",
+    "stats": {
+      "gamesPlayed": "Games Played",
+      "wordsLearned": "Words Learned",
+      "highScore": "High Score"
+    },
+    "quiz": {
+      "title": "Vocabulary Quiz",
+      "description": "Test your word knowledge with timed questions",
+      "instructions": "Choose the correct Vietnamese translation for each English word. Answer quickly for bonus points!",
+      "questions": "Questions",
+      "perQuestion": "Per Question",
+      "pointsEach": "Points Each",
+      "startGame": "Start Game",
+      "back": "Back to Games",
+      "question": "Question",
+      "translate": "What is the Vietnamese translation?",
+      "complete": "Quiz Complete!",
+      "points": "Points",
+      "accuracy": "Accuracy",
+      "backToGames": "Back to Games",
+      "playAgain": "Play Again"
+    },
+    "matching": {
+      "title": "Memory Match",
+      "description": "Match English words with their translations",
+      "instructions": "Flip cards to find matching pairs of English words and Vietnamese translations!",
+      "pairs": "Pairs",
+      "cards": "Cards",
+      "perMatch": "Per Match",
+      "startGame": "Start Game",
+      "back": "Back to Games",
+      "moves": "Moves",
+      "time": "Time",
+      "complete": "All Matched!",
+      "points": "Points",
+      "backToGames": "Back to Games",
+      "playAgain": "Play Again"
+    },
+    "spelling": {
+      "title": "Spelling Bee",
+      "description": "Practice spelling English words correctly"
+    },
+    "arena": {
+      "title": "Quiz Arena",
+      "description": "Compete against other players in real-time"
+    }
+  }
+}

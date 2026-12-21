@@ -1,0 +1,27 @@
+{
+  "name": "@english-learning/database",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./src/client.ts",
+  "types": "./src/client.ts",
+  "scripts": {
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:push": "prisma db push",
+    "db:studio": "prisma studio",
+    "db:seed": "bun prisma/seed.ts",
+    "lint": "biome check src/"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.1",
+    "date-fns": "^4.1.0",
+    "pg": "^8.16.3",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.8",
+    "@types/pg": "^8.16.0",
+    "dotenv": "^17.2.3",
+    "prisma": "^6.0.0"
+  }
+}

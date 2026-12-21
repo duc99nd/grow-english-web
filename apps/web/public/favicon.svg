@@ -1,0 +1,25 @@
+<svg
+      width="32"
+      height="32"
+      viewBox="0 0 32 32"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <title>GrowEnglish Logo</title>
+      <defs>
+        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#3B82F6" />
+          <stop offset="100%" stop-color="#9333EA" />
+        </linearGradient>
+      </defs>
+      <rect width="32" height="32" rx="8" fill="url(#logoGradient)" />
+
+      <path
+        d="M16 8v16M16 8c-2 0-5 0.5-7 2v14c2-1.5 5-2 7-2M16 8c2 0 5 0.5 7 2v14c-2-1.5-5-2-7-2"
+        stroke="white"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        fill="none"
+      />
+    </svg>

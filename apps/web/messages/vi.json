@@ -1,0 +1,1355 @@
+{
+  "home": {
+    "title": "Nền tảng học tiếng Anh",
+    "description": "Nền tảng học tiếng Anh miễn phí"
+  },
+  "nav": {
+    "home": "Trang chủ",
+    "courses": "Khóa học",
+    "exams": "Luyện thi",
+    "community": "Cộng đồng",
+    "blog": "Blog",
+    "login": "Đăng nhập",
+    "getStarted": "Bắt đầu miễn phí",
+    "skills": "Kỹ năng",
+    "grammar": "Ngữ pháp",
+    "vocabulary": "Từ vựng",
+    "games": "Trò chơi",
+    "quizArena": "Đấu Trường",
+    "leaderboard": "Bảng xếp hạng",
+    "shop": "Cửa hàng",
+    "quests": "Nhiệm vụ",
+    "listening": "Luyện nghe",
+    "reading": "Luyện đọc"
+  },
+  "hero": {
+    "title": "Học tiếng Anh miễn phí",
+    "subtitle": "Thành thạo 4 kỹ năng — Nghe, Nói, Đọc & Viết — với lộ trình học cá nhân hóa và luyện thi thực tế.",
+    "cta": {
+      "primary": "Làm bài kiểm tra miễn phí",
+      "secondary": "Xem khóa học"
+    },
+    "trust": "Được 10,000+ học viên tin tưởng"
+  },
+  "skills": {
+    "title": "Cải thiện 4 kỹ năng",
+    "subtitle": "Đào tạo toàn diện để thành thạo tiếng Anh"
+  },
+  "skill": {
+    "listening": {
+      "title": "Nghe",
+      "desc": "Luyện nghe với người bản xứ và audio thực tế",
+      "features": ["Podcast thực tế", "Transcript tương tác", "Đa dạng giọng đọc"]
+    },
+    "speaking": {
+      "title": "Nói",
+      "desc": "Luyện phát âm với phản hồi AI thông minh",
+      "features": ["Chấm điểm phát âm AI", "Luyện tập Shadowing", "Phản hồi tức thì"]
+    },
+    "reading": {
+      "title": "Đọc",
+      "desc": "Nâng cao đọc hiểu với bài đọc và bài tập hấp dẫn",
+      "features": ["Tra từ nhanh", "Bài đọc theo chủ đề", "Câu hỏi thông minh"]
+    },
+    "writing": {
+      "title": "Viết",
+      "desc": "Phát triển kỹ năng viết với bài tập có hướng dẫn",
+      "features": ["AI sửa lỗi ngữ pháp", "Gợi ý cấu trúc câu", "Đề xuất từ vựng"]
+    }
+  },
+  "features": {
+    "title": "Tất cả những gì bạn cần để thành công"
+  },
+  "feature": {
+    "free": {
+      "title": "Bài học miễn phí",
+      "desc": "Truy cập hàng trăm bài học miễn phí ở mọi chủ đề và trình độ"
+    },
+    "interactive": {
+      "title": "Bài giảng tương tác",
+      "desc": "Học qua thực hành với bài tập hấp dẫn và phản hồi tức thì"
+    },
+    "community": {
+      "title": "Cộng đồng trực tuyến",
+      "desc": "Kết nối với học viên toàn cầu, hỏi đáp, chia sẻ kinh nghiệm"
+    },
+    "progress": {
+      "title": "Theo dõi tiến độ",
+      "desc": "Theo dõi sự tiến bộ với phân tích chi tiết và mục tiêu"
+    }
+  },
+  "howItWorks": {
+    "title": "Cách thức hoạt động",
+    "step1": {
+      "title": "Làm bài kiểm tra",
+      "desc": "Bài kiểm tra 5 phút để đánh giá trình độ hiện tại"
+    },
+    "step2": {
+      "title": "Nhận lộ trình",
+      "desc": "Lộ trình học cá nhân hóa dựa trên mục tiêu của bạn"
+    },
+    "step3": {
+      "title": "Theo dõi tiến độ",
+      "desc": "Theo dõi sự tiến bộ và ăn mừng các cột mốc"
+    }
+  },
+  "testimonials": {
+    "title": "Học viên nói gì"
+  },
+  "faq": {
+    "title": "Câu hỏi thường gặp",
+    "q1": "GrowEnglish có thực sự miễn phí không?",
+    "a1": "Có! GrowEnglish hoàn toàn miễn phí 100%. Chúng tôi tin rằng giáo dục tiếng Anh chất lượng nên được tiếp cận bởi tất cả mọi người. Tất cả các khóa học, bài học và tính năng của chúng tôi đều miễn phí.",
+    "q2": "Bài kiểm tra trình độ hoạt động như thế nào?",
+    "a2": "Bài kiểm tra 5 phút của chúng tôi đánh giá trình độ tiếng Anh hiện tại của bạn trên cả 4 kỹ năng. Nó sử dụng các câu hỏi thích ứng để xác định chính xác trình độ CEFR của bạn (A1-C2), sau đó tạo lộ trình học cá nhân hóa dựa trên mục tiêu của bạn.",
+    "q3": "Tôi có thể luyện thi IELTS/TOEIC trên GrowEnglish không?",
+    "a3": "Chắc chắn rồi! Chúng tôi cung cấp các khóa luyện thi toàn diện cho IELTS, TOEIC, TOEFL và nhiều hơn nữa. Các bài thi thử của chúng tôi mô phỏng điều kiện thi thật và cung cấp phản hồi chi tiết về hiệu suất của bạn.",
+    "q4": "Tôi có cần tạo tài khoản không?",
+    "a4": "Bạn có thể khám phá các khóa học và làm bài kiểm tra trình độ với tư cách khách. Tuy nhiên, việc tạo tài khoản miễn phí cho phép bạn lưu tiến trình, theo dõi sự cải thiện và tham gia cộng đồng của chúng tôi.",
+    "q5": "Làm thế nào để tôi có thể luyện nói?",
+    "a5": "Chúng tôi cung cấp tính năng luyện phát âm được hỗ trợ bởi AI, các bài tập nói với phản hồi tức thì và tính năng cộng đồng nơi bạn có thể luyện tập với những người học khác trên toàn thế giới."
+  },
+  "footer": {
+    "tagline": "Học tiếng Anh thông minh với lộ trình cá nhân hóa được hỗ trợ bởi AI.",
+    "newsletter": {
+      "title": "Đăng ký nhận tin",
+      "subtitle": "Nhận các mẹo học tập và cập nhật mới nhất.",
+      "placeholder": "Nhập email của bạn",
+      "button": "Đăng ký"
+    },
+    "product": "Sản phẩm",
+    "resources": "Tài nguyên",
+    "company": "Công ty",
+    "legal": "Pháp lý",
+    "terms": "Điều khoản dịch vụ",
+    "privacy": "Chính sách bảo mật",
+    "cookies": "Chính sách Cookie",
+    "about": "Về chúng tôi",
+    "careers": "Tuyển dụng",
+    "blog": "Blog",
+    "community": "Cộng đồng",
+    "help": "Trung tâm trợ giúp",
+    "copyright": "© 2025 GrowEnglish. Mọi quyền được bảo lưu.",
+    "newsletterTitle": "Cập nhật thông tin cùng chúng tôi",
+    "emailPlaceholder": "Nhập email của bạn",
+    "systemStatus": "Hệ thống hoạt động bình thường"
+  },
+  "auth": {
+    "loginLink": "Đăng nhập",
+    "registerLink": "Đăng ký",
+    "loginForm": {
+      "title": "Chào mừng trở lại",
+      "subtitle": "Đăng nhập để tiếp tục hành trình học tập của bạn",
+      "email": "Email",
+      "emailPlaceholder": "name@example.com",
+      "password": "Mật khẩu",
+      "passwordPlaceholder": "Nhập mật khẩu của bạn",
+      "submit": "Đăng nhập",
+      "noAccount": "Chưa có tài khoản?",
+      "or": "Hoặc tiếp tục với",
+      "google": "Google",
+      "facebook": "Facebook",
+      "success": "Chào mừng bạn trở lại! Đã đăng nhập thành công.",
+      "error": "Email hoặc mật khẩu không đúng. Vui lòng thử lại.",
+      "errorNetwork": "Không thể kết nối. Vui lòng kiểm tra mạng.",
+      "forgotPassword": "Quên mật khẩu?"
+    },
+    "registerForm": {
+      "title": "Tạo tài khoản",
+      "description": "Nhập thông tin chi tiết bên dưới để tạo tài khoản",
+      "name": "Họ và tên",
+      "namePlaceholder": "Nguyễn Văn A",
+      "email": "Email",
+      "emailPlaceholder": "name@example.com",
+      "password": "Mật khẩu",
+      "passwordPlaceholder": "Tạo mật khẩu",
+      "passwordHint": "Tối thiểu 8 ký tự",
+      "confirmPassword": "Xác nhận mật khẩu",
+      "confirmPasswordPlaceholder": "Nhập lại mật khẩu",
+      "submit": "Tạo tài khoản",
+      "hasAccount": "Đã có tài khoản?",
+      "login": "Đăng nhập",
+      "passwordMismatch": "Mật khẩu không khớp. Vui lòng kiểm tra lại.",
+      "success": "Chào mừng đến với GrowEnglish! Tài khoản đã được tạo.",
+      "error": "Không thể tạo tài khoản. Email này có thể đã được đăng ký."
+    },
+    "benefits": {
+      "loginTitle": "Chào mừng trở lại hành trình học tiếng Anh",
+      "loginSubtitle": "Tiếp tục học tập từ nơi bạn đã dừng lại. Tiến trình của bạn được lưu và đang chờ đợi bạn.",
+      "registerTitle": "Bắt đầu hành trình học tiếng Anh",
+      "registerSubtitle": "Tham gia cùng hàng nghìn học viên với phương pháp học tập khoa học.",
+      "free": "Học tiếng Anh miễn phí",
+      "startFree": "Bắt đầu miễn phí",
+      "personalizedPaths": "Lộ trình học cá nhân hóa",
+      "trackProgress": "Theo dõi tiến trình học tập",
+      "spacedRepetition": "Hệ thống lặp lại ngắt quãng",
+      "accessAllSets": "Truy cập tất cả bộ từ vựng",
+      "noCreditCard": "100% Miễn phí - Không cần thẻ tín dụng",
+      "dailyStreaks": "Theo dõi chuỗi ngày học",
+      "joinLearners": "Tham gia cùng {count}+ học viên",
+      "learnSmarter": "Học thông minh hơn",
+      "aiPowered": "Hệ thống AI giúp bạn nhớ từ vựng lâu gấp 3 lần."
+    },
+    "social": {
+      "or": "Hoặc tiếp tục với",
+      "comingSoon": "Đăng nhập bằng {provider} sắp được hỗ trợ!",
+      "error": "Không thể hoàn tất đăng nhập. Vui lòng thử lại.",
+      "errorTitle": "Đăng nhập thất bại",
+      "backToLogin": "Quay lại trang đăng nhập",
+      "processing": "Đang hoàn tất đăng nhập..."
+    }
+  },
+  "dashboard": {
+    "welcome": "Chào mừng trở lại",
+    "learner": "Bạn",
+    "subtitle": "Sẵn sàng tiếp tục hành trình từ vựng của bạn chưa?",
+    "streak": "Chuỗi ngày",
+    "days": "ngày",
+    "learned": "Đã học",
+    "words": "từ",
+    "coursesTitle": "Khóa học từ vựng của bạn",
+    "coursesSubtitle": "Tiếp tục từ nơi bạn dừng lại hoặc bắt đầu chủ đề mới.",
+    "continue": "Tiếp tục",
+    "startLearning": "Bắt đầu học",
+    "todayPlan": "Kế hoạch hôm nay",
+    "recommended": "Đề xuất cho bạn",
+    "title": "Tiến trình học tập",
+    "backToVocabulary": "Quay lại Từ vựng",
+    "totalWords": "Tổng từ",
+    "mastered": "Thành thạo",
+    "dueReview": "Cần ôn tập",
+    "inProgress": "Đang học",
+    "continueLearning": "Tiếp tục học",
+    "wordsCompleted": "từ đã hoàn thành",
+    "reviewNow": "Ôn tập ngay",
+    "reviewDescription": "Bạn có {count} từ cần ôn tập",
+    "startReview": "Bắt đầu ôn tập",
+    "achievements": "Thành tựu",
+    "loginRequired": "Cần đăng nhập",
+    "loginDescription": "Vui lòng đăng nhập để xem tiến trình.",
+    "login": "Đăng nhập"
+  },
+  "common": {
+    "viewAll": "Xem tất cả",
+    "startNow": "Bắt đầu ngay",
+    "learnMore": "Tìm hiểu thêm",
+    "free": "Miễn phí",
+    "minutes": "phút",
+    "lessons": "bài học",
+    "level": "Trình độ"
+  },
+  "grammar": {
+    "badge": "Thành thạo Ngữ pháp",
+    "title": "Học Ngữ Pháp Tiếng Anh",
+    "description": "Từ cơ bản đến nâng cao — học ngữ pháp với lý thuyết chi tiết, bài tập thực hành và phản hồi ngay lập tức.",
+    "stats": {
+      "topics": "Chủ đề",
+      "lessons": "Bài học",
+      "exercises": "Bài tập",
+      "free": "Miễn phí"
+    },
+    "card": {
+      "lessons": "bài học",
+      "free": "miễn phí",
+      "viewLessons": "Xem các bài học",
+      "collapse": "Thu gọn"
+    },
+    "cta": {
+      "title": "Kiểm tra trình độ của bạn",
+      "description": "Làm bài test nhanh để xác định trình độ và nhận lộ trình học phù hợp.",
+      "button": "Làm Placement Test"
+    },
+    "practice": {
+      "back": "Quay lại Ngữ pháp",
+      "dailyPractice": "Luyện tập hàng ngày",
+      "question": "Câu hỏi",
+      "allDone": "Hoàn thành hôm nay!",
+      "allDoneDesc": "Bạn đã hoàn thành tất cả bài tập. Quay lại ngày mai để tiếp tục!",
+      "learnMore": "Học thêm Ngữ pháp",
+      "sessionComplete": "Hoàn thành phiên học!",
+      "greatJob": "Tuyệt vời! Bạn đã hoàn thành bài tập hôm nay!",
+      "correct": "Đúng",
+      "wrong": "Sai",
+      "incorrect": "Chưa đúng",
+      "accuracy": "Độ chính xác",
+      "practiceAgain": "Luyện tập lại",
+      "continueLearning": "Tiếp tục học",
+      "multipleChoice": "Trắc nghiệm",
+      "fillBlank": "Điền vào chỗ trống",
+      "errorCorrection": "Sửa lỗi sai",
+      "wordReorder": "Sắp xếp từ",
+      "typeAnswer": "Nhập câu trả lời...",
+      "correctAnswer": "Đáp án đúng",
+      "findError": "Tìm và sửa lỗi sai trong câu trên.",
+      "writeCorrected": "Viết câu đã sửa...",
+      "reorderWords": "Sắp xếp các từ để tạo câu đúng.",
+      "clickWords": "Nhấn vào các từ để tạo câu",
+      "checkAnswer": "Kiểm tra",
+      "checking": "Đang kiểm tra...",
+      "next": "Tiếp theo"
+    }
+  },
+  "vocabulary": {
+    "hero": {
+      "badge": "Học từ vựng thông minh với AI",
+      "title": "Nâng cao vốn từ vựng của bạn mỗi ngày",
+      "subtitle": "Học từ vựng hiệu quả với hệ thống Spaced Repetition, flashcards tương tác, và theo dõi tiến trình chi tiết",
+      "start": "Bắt đầu học miễn phí",
+      "learnMore": "Tìm hiểu thêm"
+    },
+    "stats": {
+      "topics": "Bộ từ vựng",
+      "words": "Từ vựng",
+      "learned": "Đã học",
+      "learners": "Học viên"
+    },
+    "features": {
+      "title": "Tại sao chọn chúng tôi?",
+      "subtitle": "Phương pháp học khoa học kết hợp công nghệ hiện đại",
+      "spacedRepetition": {
+        "title": "Spaced Repetition",
+        "desc": "Hệ thống ôn tập thông minh giúp ghi nhớ lâu dài"
+      },
+      "progressTracking": {
+        "title": "Theo dõi tiến trình",
+        "desc": "Xem chi tiết quá trình học và những từ đã thành thạo"
+      },
+      "streaks": {
+        "title": "Streaks & Badges",
+        "desc": "Duy trì động lực với chuỗi ngày học và thành tựu"
+      },
+      "adaptive": {
+        "title": "Học tập thích ứng",
+        "desc": "Nội dung điều chỉnh theo trình độ của bạn"
+      }
+    },
+    "topics": {
+      "title": "Chọn lộ trình học của bạn",
+      "subtitle": "Bắt đầu từ cơ bản hoặc nâng cao tùy theo trình độ",
+      "words": "từ vựng",
+      "start": "Bắt đầu học"
+    },
+    "search": {
+      "placeholder": "Tìm kiếm bộ từ vựng...",
+      "allLevels": "Tất cả",
+      "beginner": "Cơ bản",
+      "intermediate": "Trung cấp",
+      "advanced": "Nâng cao"
+    },
+    "social": {
+      "title": "Tham gia cộng đồng học viên",
+      "subtitle": "Hàng ngàn người đã cải thiện vốn từ vựng với phương pháp của chúng tôi",
+      "benefits": {
+        "anytime": "Học mọi lúc, mọi nơi",
+        "noAds": "Không quảng cáo làm phiền",
+        "free": "Hoàn toàn miễn phí",
+        "secure": "Dữ liệu được bảo mật"
+      },
+      "cta": "Đăng ký miễn phí"
+    },
+    "auth": {
+      "loginRequired": "Đăng nhập để bắt đầu học và lưu tiến trình của bạn",
+      "startJourney": "Bắt đầu hành trình học từ vựng của bạn",
+      "createAccount": "Tạo tài khoản miễn phí và bắt đầu ngay"
+    },
+    "dashboard": {
+      "welcome": "Chào mừng",
+      "learner": "bạn",
+      "subtitle": "Tiếp tục hành trình học từ vựng của bạn hôm nay",
+      "streak": "Chuỗi học",
+      "days": "ngày",
+      "learned": "Đã học",
+      "words": "từ",
+      "coursesTitle": "Bộ từ vựng của bạn",
+      "coursesSubtitle": "Tiếp tục học hoặc bắt đầu một bộ từ mới",
+      "continue": "Tiếp tục học",
+      "startLearning": "Bắt đầu học",
+      "toast": {
+        "again": "Đánh dấu để ôn lại",
+        "hard": "Đánh dấu là khó",
+        "good": "Đánh dấu là tốt",
+        "easy": "Đánh dấu là dễ",
+        "correct": "Đúng!",
+        "incorrect": "Sai! Thử lại hoặc xem đáp án."
+      }
+    }
+  },
+  "exams": {
+    "badge": "Kiểm tra & Đánh giá",
+    "title": "Kiểm Tra & Đánh Giá",
+    "description": "Đánh giá trình độ của bạn với các bài test chuẩn IELTS, TOEIC và nhiều hơn nữa.",
+    "stats": {
+      "total": "Tổng bài test",
+      "completed": "Đã hoàn thành",
+      "avgScore": "Điểm TB"
+    },
+    "card": {
+      "questions": "câu",
+      "score": "Điểm",
+      "retry": "Làm lại",
+      "start": "Bắt đầu"
+    },
+    "cta": {
+      "title": "Test trình độ miễn phí",
+      "description": "Làm Placement Test để xác định trình độ và nhận lộ trình học cá nhân hóa.",
+      "button": "Làm Placement Test"
+    }
+  },
+  "skillsPage": {
+    "badge": "4 Kỹ Năng",
+    "title": "Luyện 4 Kỹ Năng",
+    "description": "Phát triển toàn diện 4 kỹ năng: Nghe, Nói, Đọc, Viết với các bài học tương tác.",
+    "card": {
+      "lessons": "bài học",
+      "progress": "Tiến độ",
+      "continue": "Tiếp tục học"
+    },
+    "cta": {
+      "title": "Luyện tập hàng ngày",
+      "description": "Dành 15 phút mỗi ngày để cải thiện kỹ năng tiếng Anh của bạn.",
+      "button": "Daily Practice"
+    },
+    "guest": {
+      "title": "Chinh phục 4 Kỹ năng",
+      "description": "Phát triển toàn diện 4 kỹ năng ngôn ngữ với các bài học tương tác và phản hồi từ AI.",
+      "card": {
+        "start": "Bắt đầu học",
+        "explore": "Khám phá bài học"
+      }
+    }
+  },
+  "coursesPage": {
+    "title": "Khám phá Khóa học",
+    "description": "Khám phá các khóa học miễn phí giúp bạn làm chủ tiếng Anh",
+    "searchPlaceholder": "Tìm kiếm khóa học...",
+    "filters": {
+      "level": "Trình độ",
+      "allLevels": "Tất cả",
+      "goal": "Mục tiêu",
+      "allGoals": "Tất cả",
+      "exam": "Kỳ thi",
+      "allExams": "Tất cả",
+      "more": "Bộ lọc khác"
+    },
+    "results": {
+      "showing": "Hiển thị {count} khóa học",
+      "sort": {
+        "label": "Sắp xếp theo",
+        "recommended": "Đề xuất",
+        "popular": "Phổ biến nhất",
+        "newest": "Mới nhất",
+        "rating": "Đánh giá cao"
+      }
+    },
+    "loadMore": "Xem thêm"
+  },
+  "placementTest": {
+    "badge": "Kiểm tra trình độ",
+    "title": "Kiểm tra trình độ tiếng Anh của bạn",
+    "description": "Làm bài test nhanh để xác định trình độ và nhận đề xuất khóa học phù hợp. Bài test gồm 15 câu hỏi, mất khoảng 10 phút.",
+    "duration": "10 phút",
+    "durationLabel": "Thời gian làm bài",
+    "questions": "15 câu hỏi",
+    "questionsLabel": "Đa dạng cấp độ",
+    "levels": "Đánh giá chính xác",
+    "startButton": "Bắt đầu làm bài",
+    "freeNote": "Miễn phí • Không cần đăng ký",
+    "quiz": {
+      "question": "Câu",
+      "next": "Tiếp theo",
+      "finish": "Hoàn thành"
+    },
+    "results": {
+      "title": "Kết quả của bạn",
+      "congratulations": "Chúc mừng bạn đã hoàn thành bài test!",
+      "yourLevel": "Trình độ của bạn",
+      "correct": "Đúng",
+      "score": "Điểm",
+      "time": "Thời gian",
+      "recommended": "Khóa học đề xuất cho bạn:",
+      "retry": "Làm lại",
+      "home": "Trang chủ",
+      "viewCourses": "Xem khóa học"
+    }
+  },
+  "authModal": {
+    "title": "🔒 Đăng nhập để tiếp tục",
+    "defaultMessage": "Bạn cần đăng nhập để truy cập tính năng học tập và lưu tiến trình của mình.",
+    "featuresTitle": "✨ Tính năng khi đăng nhập:",
+    "features": {
+      "progress": "📚 Lưu tiến trình học tập của bạn",
+      "srs": "🎯 Hệ thống ôn tập thông minh (Spaced Repetition)",
+      "streaks": "🏆 Theo dõi chuỗi ngày học và thành tích",
+      "sets": "📁 Tạo bộ từ vựng riêng"
+    },
+    "buttons": {
+      "register": "Đăng ký",
+      "login": "Đăng nhập"
+    },
+    "footer": "Miễn phí 100% • Không cần thẻ tín dụng"
+  },
+  "profile": {
+    "title": "Cài đặt Hồ sơ",
+    "subtitle": "Quản lý thông tin tài khoản và tùy chọn của bạn",
+    "backToVocabulary": "Quay lại Từ vựng",
+    "displayName": "Tên hiển thị",
+    "namePlaceholder": "Nhập tên của bạn",
+    "noName": "Chưa đặt tên",
+    "save": "Lưu",
+    "saved": "Đã lưu!",
+    "stats": {
+      "title": "Thống kê học tập",
+      "streak": "Chuỗi ngày",
+      "wordsLearned": "Từ đã học",
+      "setsCompleted": "Bộ hoàn thành",
+      "daysActive": "Ngày hoạt động"
+    }
+  },
+  "review": {
+    "backToVocabulary": "Quay lại Từ vựng",
+    "loginRequired": "Cần đăng nhập",
+    "loginDescription": "Vui lòng đăng nhập để truy cập từ cần ôn tập.",
+    "login": "Đăng nhập",
+    "allDone": "Đã hoàn thành!",
+    "allDoneDescription": "Bạn không có từ nào cần ôn tập. Tiếp tục học để thêm từ mới!",
+    "continueLearning": "Tiếp tục học",
+    "sessionComplete": "Hoàn thành phiên ôn tập!",
+    "reviewed": "Bạn đã ôn tập {count} từ",
+    "reviewMore": "Ôn tập thêm",
+    "due": "cần ôn",
+    "mastered": "thành thạo",
+    "progress": "Tiến trình",
+    "tapToReveal": "Chạm để xem đáp án",
+    "doYouKnow": "Bạn có biết từ này không?",
+    "again": "Học lại",
+    "gotIt": "Đã nhớ!",
+    "title": "Ôn tập hàng ngày",
+    "subtitle": "Làm chủ từ vựng với phương pháp lặp lại ngắt quãng.",
+    "loading": "Đang tải...",
+    "correct": "Đúng",
+    "hard": "Khó",
+    "good": "Tốt",
+    "easy": "Dễ",
+    "reviewAgain": "Ôn tập lại",
+    "dailyReviewReady": "Đến giờ ôn bài rồi",
+    "dailyReviewDesc": "Bạn có từ cần ôn tập. Hãy giữ chuỗi ngày học và củng cố trí nhớ!",
+    "startReview": "Bắt đầu ôn"
+  },
+  "wordlists": {
+    "title": "Danh sách từ của tôi",
+    "subtitle": "Tổ chức từ vựng của bạn thành các bộ sưu tập",
+    "backToVocabulary": "Quay lại Từ vựng",
+    "newWordlist": "Tạo mới",
+    "createTitle": "Tạo danh sách từ mới",
+    "createDescription": "Đặt tên cho danh sách từ của bạn",
+    "namePlaceholder": "VD: Từ vựng IELTS Speaking",
+    "cancel": "Hủy",
+    "create": "Tạo",
+    "createWordlist": "Tạo danh sách",
+    "empty": "Chưa có danh sách từ",
+    "emptyDescription": "Tạo danh sách từ đầu tiên để bắt đầu sưu tập từ vựng",
+    "words": "từ",
+    "loginRequired": "Cần đăng nhập",
+    "loginDescription": "Vui lòng đăng nhập để quản lý danh sách từ.",
+    "login": "Đăng nhập",
+    "enterName": "Vui lòng nhập tên danh sách",
+    "created": "Đã tạo danh sách: {name}",
+    "deleted": "Đã xóa danh sách: {name}",
+    "createError": "Không thể tạo danh sách",
+    "deleteError": "Không thể xóa danh sách"
+  },
+  "shared": {
+    "backToVocabulary": "Quay lại Từ vựng",
+    "sharedBy": "Chia sẻ bởi {name}",
+    "words": "từ",
+    "copyLink": "Sao chép link",
+    "addToMyLists": "Thêm vào danh sách",
+    "cloning": "Đang sao chép...",
+    "loginToClone": "Vui lòng đăng nhập để sao chép danh sách này",
+    "cloned": "Đã thêm vào danh sách của bạn!",
+    "cloneError": "Không thể sao chép danh sách",
+    "linkCopied": "Đã sao chép link!",
+    "notFound": "Không tìm thấy danh sách",
+    "notFoundDescription": "Danh sách này có thể đã bị xóa hoặc link không hợp lệ."
+  },
+  "challenge": {
+    "title": "Thử thách từ vựng",
+    "description": "Kiểm tra kiến thức từ vựng của bạn trong bài quiz tính giờ!",
+    "questions": "câu hỏi",
+    "start": "Bắt đầu thử thách",
+    "backToVocabulary": "Quay lại Từ vựng",
+    "translateThis": "Nghĩa của từ này là gì?",
+    "gameOver": "Hoàn thành thử thách!",
+    "points": "điểm",
+    "questionsAnswered": "Trả lời {count} trong {total} câu hỏi",
+    "playAgain": "Chơi lại"
+  },
+  "assistant": {
+    "title": "Trợ lý từ vựng",
+    "welcome": "Xin chào! Tôi là trợ lý từ vựng của bạn.",
+    "hint": "Nhập từ tiếng Anh để xem định nghĩa.",
+    "placeholder": "Nhập từ...",
+    "wordNotFound": "Xin lỗi, tôi không tìm thấy từ \"{word}\" trong từ điển.",
+    "error": "Có lỗi xảy ra. Vui lòng thử lại."
+  },
+  "aboutPage": {
+    "title": "Về Chúng Tôi",
+    "p1": "GrowEnglish là nền tảng giúp bạn thành thạo tiếng Anh thông qua lộ trình học cá nhân hóa, bài tập tương tác và cộng đồng hỗ trợ.",
+    "p2": "Sứ mệnh của chúng tôi là làm cho giáo dục tiếng Anh chất lượng trở nên dễ tiếp cận với mọi người. Chúng tôi tin rằng học một ngôn ngữ mới mở ra cánh cửa dẫn đến những cơ hội, văn hóa và kết nối mới.",
+    "p3": "Được thành lập vào năm 2025, chúng tôi kết hợp công nghệ AI tiên tiến với phương pháp sư phạm đã được chứng minh để tạo ra trải nghiệm học tập hiệu quả và hấp dẫn."
+  },
+  "careersPage": {
+    "title": "Tuyển Dụng",
+    "description": "Hãy tham gia cùng chúng tôi trong sứ mệnh phổ cập việc học tiếng Anh. Chúng tôi luôn tìm kiếm những cá nhân đam mê để gia nhập đội ngũ đang phát triển của mình.",
+    "noOpeningsTitle": "Chưa có vị trí tuyển dụng",
+    "noOpeningsDesc": "Hiện tại chúng tôi chưa có vị trí nào, nhưng hãy quay lại sau nhé!"
+  },
+  "helpPage": {
+    "title": "Trung Tâm Trợ Giúp",
+    "subtitle": "Chúng tôi có thể giúp gì cho bạn hôm nay?",
+    "searchPlaceholder": "Tìm kiếm trợ giúp...",
+    "categories": {
+      "gettingStarted": "Bắt đầu",
+      "account": "Tài khoản & Thanh toán",
+      "features": "Tính năng học tập",
+      "support": "Hỗ trợ kỹ thuật"
+    },
+    "findAnswers": "Tìm câu trả lời cho các câu hỏi thường gặp về {category}."
+  },
+  "termsPage": {
+    "title": "Điều Khoản Dịch Vụ",
+    "intro": "Vui lòng đọc kỹ các điều khoản và điều kiện này trước khi sử dụng dịch vụ của chúng tôi.",
+    "sections": {
+      "acceptance": {
+        "title": "1. Chấp nhận Điều khoản",
+        "content": "Bằng cách truy cập và sử dụng GrowEnglish, bạn chấp nhận và đồng ý bị ràng buộc bởi các điều khoản và quy định của thỏa thuận này."
+      },
+      "usage": {
+        "title": "2. Sử dụng Dịch vụ",
+        "content": "Dịch vụ của chúng tôi được cung cấp cho mục đích giáo dục cá nhân, phi thương mại. Bạn đồng ý không lạm dụng hoặc cố gắng làm gián đoạn dịch vụ."
+      },
+      "accounts": {
+        "title": "3. Tài khoản Người dùng",
+        "content": "Bạn chịu trách nhiệm bảo mật tài khoản và mật khẩu của mình. Bạn đồng ý chịu trách nhiệm cho tất cả các hoạt động xảy ra dưới tài khoản của bạn."
+      },
+      "content": {
+        "title": "4. Nội dung",
+        "content": "Tất cả nội dung được cung cấp trên nền tảng này là tài sản của GrowEnglish hoặc các nhà cung cấp nội dung của chúng tôi và được bảo vệ bởi luật bản quyền quốc tế."
+      }
+    }
+  },
+  "privacyPage": {
+    "title": "Chính Sách Bảo Mật",
+    "intro": "Quyền riêng tư của bạn rất quan trọng đối với chúng tôi. Chính sách này giải thích cách chúng tôi thu thập và sử dụng thông tin cá nhân của bạn.",
+    "sections": {
+      "collection": {
+        "title": "Thông tin chúng tôi thu thập",
+        "content": "Chúng tôi thu thập thông tin bạn cung cấp trực tiếp cho chúng tôi, chẳng hạn như khi bạn tạo tài khoản, cập nhật hồ sơ hoặc liên hệ hỗ trợ khách hàng."
+      },
+      "usage": {
+        "title": "Cách chúng tôi sử dụng thông tin",
+        "content": "Chúng tôi sử dụng thông tin thu thập được để cung cấp, duy trì và cải thiện dịch vụ của mình, phát triển các dịch vụ mới và bảo vệ GrowEnglish và người dùng của chúng tôi."
+      },
+      "protection": {
+        "title": "Bảo vệ dữ liệu",
+        "content": "Chúng tôi quan tâm đến bảo mật thông tin của bạn và sử dụng các biện pháp bảo vệ hợp lý về mặt thương mại để bảo toàn tính toàn vẹn và bảo mật của tất cả thông tin được thu thập thông qua dịch vụ."
+      }
+    }
+  },
+  "cookiesPage": {
+    "title": "Chính Sách Cookie",
+    "intro": "Chính sách Cookie này giải thích cách GrowEnglish sử dụng cookie và các công nghệ tương tự để nhận ra bạn khi bạn truy cập trang web của chúng tôi.",
+    "sections": {
+      "whatAreCookies": {
+        "title": "Cookie là gì?",
+        "content": "Cookie là các tệp dữ liệu nhỏ được đặt trên máy tính hoặc thiết bị di động của bạn khi bạn truy cập một trang web. Chúng được sử dụng rộng rãi để làm cho các trang web hoạt động hiệu quả hơn."
+      },
+      "usage": {
+        "title": "Cách chúng tôi sử dụng cookie",
+        "content": "Chúng tôi sử dụng cookie để:"
+      },
+      "choices": {
+        "title": "Lựa chọn của bạn",
+        "content": "Bạn có thể thiết lập trình duyệt của mình để từ chối tất cả hoặc một số cookie trình duyệt, hoặc để cảnh báo bạn khi các trang web đặt hoặc truy cập cookie."
+      }
+    },
+    "list": {
+      "auth": "Xác thực người dùng và ngăn chặn việc sử dụng gian lận tài khoản người dùng",
+      "prefs": "Ghi nhớ các tùy chọn và cài đặt của bạn",
+      "analytics": "Hiểu cách mọi người sử dụng dịch vụ của chúng tôi",
+      "marketing": "Cải thiện các chiến dịch tiếp thị của chúng tôi"
+    }
+  },
+  "community": {
+    "title": "Cộng đồng & Thảo luận",
+    "subtitle": "Tham gia cộng đồng học tập của chúng tôi",
+    "description": "Kết nối với các học viên khác, chia sẻ mẹo, đặt câu hỏi và cùng nhau luyện tập.",
+    "createPost": "Tạo bài viết",
+    "trending": "Thảo luận nổi bật",
+    "categoryPosts": "Bài viết {category}",
+    "noPosts": "Không tìm thấy bài viết",
+    "beFirst": "Hãy là người đầu tiên bắt đầu cuộc trò chuyện!",
+    "joinConversation": "Tham gia cuộc trò chuyện",
+    "signInToPost": "Đăng nhập để đăng bài, bình luận và kết nối với những người học khác.",
+    "categories": "Danh mục",
+    "clear": "Xóa",
+    "activeMembers": "Thành viên tích cực",
+    "onlineNow": "Thành viên đang online",
+    "newPost": {
+      "title": "Tạo bài viết mới",
+      "subtitle": "Chia sẻ suy nghĩ của bạn, đặt câu hỏi hoặc bắt đầu thảo luận.",
+      "success": "Đã tạo bài viết thành công! Đang chờ quản trị viên phê duyệt.",
+      "error": "Không thể tạo bài viết",
+      "requiredFields": "Vui lòng điền đầy đủ các trường bắt buộc",
+      "form": {
+        "title": "Tiêu đề",
+        "titlePlaceholder": "Bạn đang nghĩ gì?",
+        "category": "Danh mục",
+        "categoryPlaceholder": "Chọn danh mục",
+        "type": "Loại bài viết",
+        "typePlaceholder": "Chọn loại bài viết",
+        "types": {
+          "discussion": "Thảo luận",
+          "question": "Câu hỏi",
+          "poll": "Bình chọn",
+          "announcement": "Thông báo"
+        },
+        "content": "Nội dung",
+        "contentPlaceholder": "Viết nội dung bài viết của bạn tại đây...",
+        "markdownSupported": "Hỗ trợ Markdown.",
+        "tags": "Thẻ (cách nhau bằng dấu phẩy)",
+        "tagsPlaceholder": "ielts, tu-vung, ngu-phap",
+        "cancel": "Hủy",
+        "submit": "Đăng bài"
+      }
+    },
+    "myPosts": {
+      "title": "Bài viết của tôi",
+      "subtitle": "Quản lý các đóng góp của bạn cho cộng đồng.",
+      "createFirst": "Tạo bài viết đầu tiên",
+      "noPosts": "Chưa có bài viết nào",
+      "startSharing": "Bắt đầu chia sẻ hành trình của bạn với cộng đồng!",
+      "published": "Đã đăng",
+      "comments": "bình luận",
+      "loading": "Đang tải...",
+      "actions": {
+        "view": "Xem",
+        "edit": "Sửa",
+        "delete": "Xóa"
+      }
+    },
+    "post": {
+      "backToCommunity": "Quay lại Cộng đồng",
+      "likes": "Thích",
+      "comments": "Bình luận",
+      "report": "Báo cáo",
+      "reply": "Trả lời",
+      "like": "Thích",
+      "loadingComments": "Đang tải bình luận...",
+      "noComments": "Chưa có bình luận nào. Hãy là người đầu tiên chia sẻ suy nghĩ!",
+      "replyingTo": "Đang trả lời",
+      "replyPlaceholder": "Trả lời {name}...",
+      "commentPlaceholder": "Bạn đang nghĩ gì?",
+      "cancel": "Hủy",
+      "postReply": "Gửi trả lời",
+      "postComment": "Gửi bình luận",
+      "success": {
+        "commentAdded": "Đã thêm bình luận thành công"
+      },
+      "error": {
+        "fetchPost": "Không thể tải bài viết",
+        "fetchComments": "Không thể tải bình luận",
+        "addComment": "Không thể thêm bình luận"
+      }
+    }
+  },
+  "admin": {
+    "common": {
+      "loading": "Đang tải...",
+      "save": "Lưu",
+      "cancel": "Hủy",
+      "edit": "Sửa",
+      "delete": "Xóa",
+      "create": "Tạo mới",
+      "add": "Thêm",
+      "actions": "Thao tác",
+      "confirm": "Xác nhận",
+      "confirmDelete": "Bạn có chắc chắn muốn xóa?",
+      "success": "Thành công",
+      "error": "Lỗi",
+      "accessDenied": "Truy cập bị từ chối",
+      "refresh": "Làm mới",
+      "retry": "Thử lại",
+      "search": "Tìm kiếm",
+      "viewAll": "Xem tất cả",
+      "previous": "Trước",
+      "next": "Tiếp",
+      "page": "Trang",
+      "of": "trong",
+      "noData": "Không có dữ liệu",
+      "published": "Đã xuất bản",
+      "draft": "Bản nháp",
+      "all": "Tất cả",
+      "filter": "Lọc",
+      "downloadReport": "Tải báo cáo",
+      "saveChanges": "Lưu thay đổi"
+    },
+    "dashboard": {
+      "title": "Bảng điều khiển",
+      "welcome": "Chào mừng trở lại! Đây là những gì đang xảy ra hôm nay.",
+      "viewAnalytics": "Xem thống kê",
+      "totalUsers": "Tổng người dùng",
+      "activeUsers": "Người dùng hoạt động",
+      "totalCourses": "Tổng khóa học",
+      "completionRate": "Tỷ lệ hoàn thành",
+      "last7Days": "7 ngày qua",
+      "average": "Trung bình",
+      "recentActivity": "Hoạt động gần đây",
+      "noActivity": "Không có hoạt động",
+      "quickActions": "Thao tác nhanh",
+      "addNewCourse": "Thêm khóa học",
+      "viewReports": "Xem báo cáo",
+      "manageUsers": "Quản lý người dùng",
+      "contentReview": "Duyệt nội dung",
+      "platformHealth": "Tình trạng hệ thống",
+      "apiStatus": "Trạng thái API",
+      "database": "Cơ sở dữ liệu",
+      "storage": "Lưu trữ",
+      "healthy": "Hoạt động tốt",
+      "connected": "Đã kết nối",
+      "used": "Đã dùng",
+      "contentOverview": "Tổng quan nội dung",
+      "totalLessons": "Tổng bài học",
+      "vocabularyWords": "Từ vựng",
+      "newUsersThisWeek": "Người dùng mới tuần này",
+      "failedToLoad": "Không thể tải bảng điều khiển"
+    },
+    "placementTest": {
+      "title": "Câu hỏi kiểm tra đầu vào",
+      "description": "Quản lý câu hỏi cho bài kiểm tra phân loại trình độ",
+      "addQuestion": "Thêm câu hỏi",
+      "totalQuestions": "Tổng số câu hỏi",
+      "published": "Đã xuất bản",
+      "filters": "Bộ lọc",
+      "searchPlaceholder": "Tìm kiếm câu hỏi...",
+      "filterByLevel": "Lọc theo cấp độ",
+      "filterByCategory": "Lọc theo danh mục",
+      "allCategories": "Tất cả danh mục",
+      "questions": "Câu hỏi",
+      "editHint": "Nhấp vào câu hỏi để chỉnh sửa",
+      "noQuestions": "Không tìm thấy câu hỏi nào. Hãy tạo câu hỏi đầu tiên của bạn.",
+      "deleteConfirm": "Bạn có chắc chắn muốn xóa câu hỏi này không?",
+      "categories": {
+        "grammar": "Ngữ pháp",
+        "vocabulary": "Từ vựng",
+        "reading": "Đọc hiểu",
+        "listening": "Nghe hiểu"
+      }
+    },
+    "users": {
+      "title": "Quản lý người dùng",
+      "registeredUsers": "người dùng đã đăng ký",
+      "searchPlaceholder": "Tìm theo tên hoặc email...",
+      "filterByLevel": "Lọc theo trình độ",
+      "allLevels": "Tất cả trình độ",
+      "user": "Người dùng",
+      "level": "Trình độ",
+      "activity": "Hoạt động",
+      "joined": "Tham gia",
+      "words": "từ",
+      "courses": "khóa học",
+      "noName": "Chưa có tên",
+      "notSet": "Chưa đặt",
+      "noUsers": "Không tìm thấy người dùng",
+      "userDetails": "Chi tiết người dùng",
+      "viewInfo": "Xem thông tin và hoạt động",
+      "wordsLearned": "Từ đã học",
+      "coursesEnrolled": "Khóa học đã đăng ký",
+      "activeCourses": "Khóa học đang học",
+      "memberSince": "Thành viên từ",
+      "editUser": "Sửa người dùng",
+      "updateInfo": "Cập nhật thông tin",
+      "name": "Tên",
+      "enterName": "Nhập tên",
+      "englishLevel": "Trình độ tiếng Anh",
+      "selectLevel": "Chọn trình độ",
+      "deleteUser": "Xóa người dùng",
+      "deleteConfirm": "Bạn có chắc chắn muốn xóa",
+      "deleteWarning": "Hành động này không thể hoàn tác và sẽ xóa tất cả dữ liệu người dùng.",
+      "status": "Trạng thái",
+      "active": "Hoạt động",
+      "deactivated": "Đã vô hiệu hóa",
+      "banned": "Đã cấm",
+      "ban": "Cấm",
+      "deactivate": "Vô hiệu hóa",
+      "reactivate": "Kích hoạt lại",
+      "reason": "Lý do",
+      "reasonPlaceholder": "Nhập lý do...",
+      "banSuccess": "Đã cấm người dùng",
+      "deactivateSuccess": "Đã vô hiệu hóa người dùng",
+      "reactivateSuccess": "Đã kích hoạt lại người dùng",
+      "viewDetails": "Xem chi tiết",
+      "editUserTitle": "Sửa người dùng"
+    },
+    "courses": {
+      "title": "Quản lý khóa học",
+      "totalCourses": "khóa học",
+      "searchPlaceholder": "Tìm khóa học...",
+      "addCourse": "Thêm khóa học",
+      "noCourses": "Không tìm thấy khóa học",
+      "lessons": "bài học",
+      "students": "học viên"
+    },
+    "blog": {
+      "title": "Quản lý Blog",
+      "posts": "bài viết",
+      "searchPlaceholder": "Tìm bài viết...",
+      "addPost": "Thêm bài viết",
+      "noPosts": "Không tìm thấy bài viết",
+      "views": "lượt xem",
+      "featured": "Nổi bật",
+      "status": "Trạng thái"
+    },
+    "community": {
+      "title": "Quản lý Cộng đồng",
+      "posts": "bài đăng",
+      "pending": "Chờ duyệt",
+      "approve": "Duyệt",
+      "reject": "Từ chối",
+      "hide": "Ẩn"
+    },
+    "vocabulary": {
+      "title": "Quản lý Từ vựng",
+      "words": "từ",
+      "addWord": "Thêm từ",
+      "searchPlaceholder": "Tìm từ..."
+    },
+    "grammar": {
+      "title": "Quản lý Ngữ pháp",
+      "rules": "quy tắc",
+      "addRule": "Thêm quy tắc"
+    },
+    "skills": {
+      "title": "Quản lý Kỹ năng",
+      "skill": "kỹ năng"
+    },
+    "flashcards": {
+      "title": "Quản lý Flashcard",
+      "decks": "bộ thẻ",
+      "cards": "thẻ"
+    },
+
+    "analytics": {
+      "title": "Thống kê",
+      "overview": "Tổng quan",
+      "userGrowth": "Tăng trưởng người dùng",
+      "engagement": "Mức độ tương tác"
+    },
+    "progress": {
+      "title": "Tiến trình học",
+      "completed": "Đã hoàn thành",
+      "inProgress": "Đang học"
+    },
+    "settings": {
+      "title": "Cài đặt",
+      "general": "Chung",
+      "notifications": "Thông báo",
+      "security": "Bảo mật"
+    },
+    "login": {
+      "title": "Đăng nhập quản trị",
+      "email": "Email",
+      "password": "Mật khẩu",
+      "signIn": "Đăng nhập",
+      "subtitle": "Truy cập bảng điều khiển quản trị",
+      "controlPanelTitle": "Bảng điều khiển Admin",
+      "controlPanelDesc": "Quản lý toàn bộ nền tảng GrowEnglish từ một nơi.",
+      "highSecurityTitle": "Bảo mật cao",
+      "highSecurityDesc": "Xác thực đa lớp & mã hóa dữ liệu",
+      "completeManagementTitle": "Quản lý toàn diện",
+      "completeManagementDesc": "Người dùng, Khóa học, Blog, Ngữ pháp & Kỹ năng",
+      "backToHome": "Về trang chủ",
+      "learnerQuestion": "Bạn là học viên?",
+      "learnerLogin": "Đăng nhập tại đây",
+      "invalidCredentials": "Email hoặc mật khẩu không đúng. Vui lòng thử lại."
+    },
+    "roles": {
+      "title": "Vai trò & Nhân viên",
+      "rolesSection": "Vai trò",
+      "staffSection": "Nhân viên",
+      "newRole": "Tạo vai trò",
+      "newAdmin": "Thêm quản trị viên",
+      "editRole": "Sửa vai trò",
+      "createRole": "Tạo vai trò",
+      "editAdmin": "Sửa quản trị viên",
+      "createAdmin": "Thêm quản trị viên",
+      "roleName": "Tên vai trò",
+      "description": "Mô tả",
+      "permissions": "Quyền hạn",
+      "staffCount": "Số nhân viên",
+      "name": "Họ tên",
+      "email": "Email",
+      "password": "Mật khẩu",
+      "passwordHint": "(Để trống nếu không đổi)",
+      "role": "Vai trò",
+      "selectRole": "Chọn vai trò",
+      "noRole": "Chưa có vai trò",
+      "customPerms": "+Tùy chỉnh",
+      "roleDeleted": "Đã xóa vai trò",
+      "roleSaved": "Đã lưu vai trò",
+      "adminSaved": "Đã lưu quản trị viên",
+      "errorLoading": "Lỗi khi tải dữ liệu",
+      "errorSaving": "Lỗi khi lưu",
+      "errorDeleting": "Lỗi khi xóa",
+      "validation": {
+        "nameMinLength": "Tên phải có ít nhất 2 ký tự",
+        "emailInvalid": "Email không hợp lệ",
+        "passwordMinLength": "Mật khẩu phải có ít nhất 6 ký tự",
+        "permissionsRequired": "Cần chọn ít nhất một quyền hạn"
+      }
+    },
+    "levels": {
+      "beginner": "Sơ cấp",
+      "elementary": "Cơ bản",
+      "intermediate": "Trung cấp",
+      "upperIntermediate": "Trung cấp cao",
+      "advanced": "Nâng cao",
+      "proficient": "Thành thạo"
+    }
+  },
+  "changelog": {
+    "badge": "Changelog",
+    "title": "Có gì mới",
+    "subtitle": "Cập nhật các tính năng, cải tiến và sửa lỗi",
+    "filterAll": "Tất cả",
+    "types": {
+      "FEATURE": "Tính năng",
+      "IMPROVEMENT": "Cải tiến",
+      "FIX": "Sửa lỗi",
+      "BREAKING": "Thay đổi lớn",
+      "DEPRECATED": "Ngừng hỗ trợ",
+      "SECURITY": "Bảo mật"
+    },
+    "empty": "Chưa có changelog nào.",
+    "loadMore": "Xem thêm",
+    "loading": "Đang tải..."
+  },
+  "blog": {
+    "badge": "Blog & Mẹo",
+    "title": "Học tiếng Anh thông minh",
+    "subtitle": "Mẹo, chiến thuật và kiến thức giúp tăng tốc hành trình học tiếng Anh của bạn.",
+    "searchPlaceholder": "Tìm kiếm bài viết...",
+    "featured": "Nổi bật",
+    "latestArticles": "Bài viết mới nhất",
+    "viewAll": "Xem tất cả",
+    "newsletter": {
+      "title": "Nhận mẹo học tiếng Anh hàng tuần",
+      "subtitle": "Đăng ký để nhận mẹo học tập, danh sách từ vựng và nội dung độc quyền ngay trong hộp thư.",
+      "emailPlaceholder": "Nhập email của bạn",
+      "subscribe": "Đăng ký"
+    },
+    "categories": {
+      "all": "Tất cả",
+      "grammar": "Ngữ pháp",
+      "vocabulary": "Từ vựng",
+      "listening": "Nghe",
+      "speaking": "Nói",
+      "ielts": "IELTS",
+      "toeic": "TOEIC",
+      "business": "Kinh doanh"
+    }
+  },
+  "translate": {
+    "title": "Công cụ Dịch thuật",
+    "subtitle": "Dịch chuyên nghiệp với tính năng nâng cao",
+    "english": "Tiếng Anh",
+    "vietnamese": "Tiếng Việt",
+    "enterText": "Nhập văn bản cần dịch...",
+    "translationPlaceholder": "Bản dịch sẽ hiển thị ở đây...",
+    "translateBtn": "Dịch",
+    "translateHint": "Nhấn Cmd/Ctrl + Enter để dịch",
+    "clear": "Xóa",
+    "characters": "ký tự",
+    "words": "từ",
+    "recentTranslations": "Dịch gần đây",
+    "clearAll": "Xóa tất cả",
+    "errors": {
+      "enterText": "Vui lòng nhập văn bản cần dịch",
+      "sameLang": "Ngôn ngữ nguồn và đích phải khác nhau",
+      "failed": "Dịch thất bại. Vui lòng thử lại."
+    },
+    "success": {
+      "translated": "Dịch thành công!",
+      "copied": "Đã sao chép vào clipboard",
+      "downloaded": "Đã tải xuống!"
+    }
+  },
+  "aiChat": {
+    "title": "Gia sư AI tiếng Anh",
+    "description": "Chat với gia sư AI để cải thiện kỹ năng tiếng Anh",
+    "subtitle": "Luyện hội thoại, hỏi ngữ pháp, hoặc giải thích từ vựng ngay lập tức.",
+    "features": {
+      "conversation": "Luyện hội thoại",
+      "grammar": "Kiểm tra ngữ pháp",
+      "vocabulary": "Giải thích từ vựng"
+    }
+  },
+  "shadowing": {
+    "title": "Luyện tập Shadowing",
+    "subtitle": "Cải thiện phát âm bằng cách lặp lại theo người bản xứ",
+    "play": "Phát",
+    "pause": "Tạm dừng",
+    "record": "Ghi âm",
+    "compare": "So sánh",
+    "speed": "Tốc độ",
+    "repeat": "Lặp lại",
+    "next": "Tiếp theo",
+    "previous": "Trước đó"
+  },
+  "onboarding": {
+    "welcome": "Chào mừng đến GrowEnglish",
+    "subtitle": "Hãy cá nhân hóa trải nghiệm học của bạn",
+    "steps": {
+      "level": "Trình độ của bạn",
+      "goals": "Mục tiêu của bạn",
+      "schedule": "Lịch học của bạn"
+    },
+    "continue": "Tiếp tục",
+    "skip": "Bỏ qua",
+    "finish": "Bắt đầu"
+  },
+  "leaderboard": {
+    "title": "Bảng Xếp Hạng",
+    "description": "Người chơi hàng đầu theo điểm trò chơi",
+    "metaDescription": "Xem ai đang dẫn đầu trò chơi từ vựng. Cạnh tranh với học viên toàn thế giới!",
+    "periods": {
+      "DAILY": "Hôm nay",
+      "WEEKLY": "Tuần này",
+      "MONTHLY": "Tháng này",
+      "ALL_TIME": "Mọi thời đại"
+    },
+    "games": "trò chơi",
+    "points": "điểm",
+    "noPlayers": "Chưa có người chơi. Hãy là người đầu tiên!",
+    "yourRank": "Hạng của bạn",
+    "anonymous": "Ẩn danh"
+  },
+  "shop": {
+    "title": "Cửa Hàng Seeds",
+    "description": "Đổi Seeds lấy vật phẩm hỗ trợ",
+    "yourSeeds": "Seeds của bạn",
+    "buy": "Mua",
+    "notEnoughSeeds": "Không đủ Seeds",
+    "playMoreGames": "Chơi thêm game để kiếm Seeds!",
+    "purchaseSuccess": "Mua thành công!",
+    "itemAdded": "Vật phẩm đã được thêm vào kho",
+    "howToEarn": "Cách kiếm Seeds",
+    "earnMethods": {
+      "games": "Chơi game từ vựng",
+      "streaks": "Duy trì chuỗi ngày",
+      "quests": "Hoàn thành nhiệm vụ"
+    },
+    "items": {
+      "streakFreeze": "Đóng băng Streak",
+      "streakFreezeDesc": "Bảo vệ chuỗi ngày nếu bạn quên luyện tập",
+      "doubleXP": "X2 XP (1 giờ)",
+      "doubleXPDesc": "Nhận gấp đôi XP trong 1 giờ",
+      "hintPack": "Gói gợi ý (5 lần)",
+      "hintPackDesc": "Nhận 5 gợi ý trong game từ vựng",
+      "timeBonus": "Thêm thời gian",
+      "timeBonusDesc": "Thêm 30 giây trong game tính giờ"
+    }
+  },
+  "quests": {
+    "title": "Nhiệm Vụ Hàng Ngày",
+    "description": "Hoàn thành nhiệm vụ để nhận Seeds và XP",
+    "daily": "Hàng ngày",
+    "weekly": "Hàng tuần",
+    "progress": "Tiến trình",
+    "claim": "Nhận",
+    "claimed": "Đã nhận",
+    "completed": "Hoàn thành",
+    "reward": "Phần thưởng",
+    "expiresIn": "Hết hạn trong",
+    "refreshIn": "Làm mới trong",
+    "noQuests": "Chưa có nhiệm vụ. Quay lại ngày mai nhé!",
+    "questTypes": {
+      "playGames": "Chơi {count} game từ vựng",
+      "learnWords": "Học {count} từ mới",
+      "maintainStreak": "Duy trì chuỗi ngày",
+      "perfectScore": "Đạt điểm tuyệt đối trong game",
+      "reviewWords": "Ôn tập {count} từ"
+    }
+  },
+  "settings": {
+    "title": "Cài đặt",
+    "notifications": {
+      "title": "Thông báo",
+      "description": "Quản lý cách nhận nhắc nhở và cập nhật",
+      "notSupported": "Thông báo đẩy không được hỗ trợ trong trình duyệt này",
+      "enablePush": "Thông báo đẩy",
+      "enabledDesc": "Bạn sẽ nhận nhắc nhở streak và cập nhật nhiệm vụ",
+      "disabledDesc": "Bật để nhận nhắc nhở ngay cả khi không dùng app",
+      "blocked": "Thông báo bị chặn. Vui lòng bật trong cài đặt trình duyệt.",
+      "testButton": "Gửi thông báo thử",
+      "preferences": {
+        "typesTitle": "Loại Thông Báo",
+        "typesDesc": "Chọn loại thông báo bạn muốn nhận",
+        "channelsTitle": "Kênh Thông Báo",
+        "channelsDesc": "Chọn cách bạn muốn nhận thông báo",
+        "streakReminder": "Nhắc nhở Streak",
+        "streakReminderDesc": "Nhận nhắc khi bạn sắp mất streak",
+        "questReminder": "Cập nhật nhiệm vụ",
+        "questReminderDesc": "Nhận thông báo về nhiệm vụ mới và sắp hết hạn",
+        "adminBroadcast": "Thông báo",
+        "adminBroadcastDesc": "Nhận tin tức và khuyến mãi",
+        "byPush": "Thông báo đẩy",
+        "byPushDesc": "Nhận thông báo trên thiết bị",
+        "byInApp": "Thông báo trong App",
+        "byInAppDesc": "Xem thông báo trong trung tâm thông báo"
+      }
+    },
+    "onboarding": {
+      "title": "Hướng Dẫn App",
+      "description": "Xem hướng dẫn sử dụng các tính năng của app",
+      "replayButton": "Xem Lại Hướng Dẫn"
+    }
+  },
+  "listening": {
+    "title": "Luyện Nghe",
+    "description": "Cải thiện kỹ năng nghe với bài tập chép chính tả",
+    "exercise": "Bài tập",
+    "listenCarefully": "Nghe kỹ đoạn audio",
+    "writeWhatYouHear": "Viết những gì bạn nghe được",
+    "typeHere": "Nhập những gì bạn nghe...",
+    "checkAnswer": "Kiểm tra",
+    "nextExercise": "Bài tiếp theo",
+    "correct": "Chính xác!",
+    "incorrect": "Chưa đúng",
+    "correctAnswer": "Đáp án đúng",
+    "greatJob": "Tuyệt vời! Tiếp tục luyện tập nhé!",
+    "speed": "Tốc độ",
+    "tip": "Giảm tốc độ nếu gặp khó khăn, hoặc nghe lại nhiều lần"
+  },
+  "reading": {
+    "title": "Luyện Đọc",
+    "description": "Cải thiện khả năng đọc hiểu với bài báo và câu hỏi",
+    "article": "Bài đọc",
+    "readCarefully": "Đọc kỹ đoạn văn",
+    "questions": "Câu hỏi",
+    "answerQuestions": "Trả lời các câu hỏi sau",
+    "checkAnswers": "Kiểm tra",
+    "nextArticle": "Bài tiếp theo",
+    "correct": "Chính xác!",
+    "incorrect": "Chưa đúng",
+    "score": "Điểm",
+    "readingTime": "Thời gian đọc",
+    "minutes": "phút",
+    "wordsCount": "từ",
+    "tip": "Hãy dành thời gian hiểu ngữ cảnh trước khi trả lời"
+  },
+  "quizArena": {
+    "title": "🎮 Đấu Trường Quiz",
+    "subtitle": "Thi đấu từ vựng cùng bạn bè theo thời gian thực!",
+    "quickJoin": {
+      "title": "Tham Gia Nhanh",
+      "description": "Có mã phòng? Nhập vào đây!",
+      "button": "Tham gia"
+    },
+    "createRoom": {
+      "title": "Tạo Phòng",
+      "description": "Tạo trận đấu cho bạn bè"
+    },
+    "browseRooms": {
+      "title": "Tìm Phòng",
+      "description": "Tham gia trận đấu công khai"
+    },
+    "stats": {
+      "title": "Thống Kê",
+      "matches": "Trận đấu",
+      "winRate": "Tỉ lệ thắng",
+      "topRanks": "Top 3"
+    },
+    "howToPlay": {
+      "title": "Cách Chơi",
+      "step1": "Tạo phòng hoặc tham gia bằng mã",
+      "step2": "Chờ người chơi tham gia (2-8 người)",
+      "step3": "Trả lời câu hỏi từ vựng nhanh nhất có thể",
+      "step4": "Kiếm điểm từ câu trả lời đúng và tốc độ",
+      "step5": "Giành XP và Hạt giống dựa trên thứ hạng!"
+    },
+    "create": {
+      "title": "Tạo Phòng",
+      "subtitle": "Thiết lập trận đấu",
+      "settings": {
+        "title": "Cài Đặt Trận",
+        "description": "Tùy chỉnh trải nghiệm quiz của bạn"
+      },
+      "roomName": {
+        "label": "Tên Phòng",
+        "placeholder": "VD: Đấu Từ Vựng"
+      },
+      "questionCount": {
+        "label": "Số Câu Hỏi",
+        "hint": "5-20 câu mỗi trận"
+      },
+      "timePerQuestion": {
+        "label": "Thời Gian Mỗi Câu"
+      },
+      "maxPlayers": {
+        "label": "Số Người Chơi Tối Đa"
+      },
+      "category": {
+        "label": "Chủ Đề",
+        "all": "Tất Cả",
+        "vocabulary": "Từ Vựng",
+        "grammar": "Ngữ Pháp",
+        "idioms": "Thành Ngữ"
+      },
+      "difficulty": {
+        "label": "Độ Khó",
+        "mixed": "Hỗn Hợp",
+        "easy": "Dễ",
+        "medium": "Trung Bình",
+        "hard": "Khó"
+      },
+      "button": "Tạo Phòng",
+      "creating": "Đang tạo...",
+      "connecting": "Đang kết nối máy chủ...",
+      "notConnected": "Chưa kết nối máy chủ"
+    },
+    "browse": {
+      "title": "Tìm Phòng",
+      "subtitle": "Tham gia trận đấu công khai",
+      "noRooms": "Chưa có phòng nào",
+      "noRoomsDesc": "Hãy là người đầu tiên tạo phòng!",
+      "createNew": "Tạo Phòng Mới",
+      "refresh": "Làm mới",
+      "players": "người chơi",
+      "join": "Tham gia"
+    },
+    "room": {
+      "loading": "Đang tải...",
+      "players": "người chơi",
+      "copied": "Đã sao chép!",
+      "questions": "Câu hỏi",
+      "perQuestion": "Mỗi câu",
+      "category": "Chủ đề",
+      "players_title": "Người Chơi",
+      "waitingForPlayer": "Đang chờ...",
+      "startGame": "Bắt Đầu",
+      "waitingForReady": "Đang chờ người chơi sẵn sàng...",
+      "ready": "Sẵn Sàng!",
+      "readyUp": "Sẵn Sàng",
+      "starting": "Chuẩn Bị!",
+      "connectionLost": "Mất kết nối",
+      "reconnecting": "Đang kết nối lại..."
+    },
+    "results": {
+      "title": "Kết Thúc!",
+      "yourRank": "Bạn xếp hạng",
+      "leaderboard": "Bảng Xếp Hạng",
+      "playAgain": "Chơi Lại"
+    }
+  }
+}
