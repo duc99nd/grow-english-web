@@ -112,3 +112,7 @@ health service. Use the grammar request above to verify a live database read.
 ## Author
 
 [Trinh Van Duc](https://github.com/duc99nd) · [Portfolio](https://duc99nd.github.io)
+
+## License
+
+[MIT](LICENSE). The Grow English name and logo are not covered by this license.
